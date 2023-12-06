@@ -1,12 +1,17 @@
 import 'dart:core';
+import 'package:bookapp/csvParser.dart';
+
 import 'BookSearch.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'Book.dart';
+import 'BookFactory.dart';
 
 import 'Colors.dart';
 
 class Home extends StatelessWidget {
 
+List<Book> bookList = BookFactory().makeBookList(parseCSVData());
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -54,7 +59,7 @@ class Home extends StatelessWidget {
                                     Navigator.of(context).push(
                                         MaterialPageRoute(builder: (
                                             BuildContext context) {
-                                          return BookSearch();
+oo                                          return BookSearch(bookList);
                                         }));
                                   },
                                 ),
