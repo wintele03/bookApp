@@ -1,8 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-<<<<<<< Updated upstream
-=======
 import 'package:bookapp/Book.dart';
->>>>>>> Stashed changes
 import 'package:bookapp/BookFactory.dart';
 
 void main(){
