@@ -43,9 +43,9 @@ class Home extends StatelessWidget {
                                       ),
                                       backgroundColor: appColors.Red
                                   ),
-                                  icon: Icon(Icons.play_circle_outline_rounded,
+                                  icon: Icon(Icons.search,
                                       color: appColors.deepBlue),
-                                  label: Text('Youtube Videos', style:
+                                  label: Text('Book Search', style:
                                   TextStyle(
                                       color: appColors.deepBlue
                                   ),
