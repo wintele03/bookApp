@@ -6,15 +6,17 @@ import 'Book.dart';
 import 'BookFactory.dart';
 
 class BookSearch extends StatefulWidget {
+  List<Book> bookList;
+  BookSearch(this.bookList);
+
   @override
-  _BookSearchState createState() => _BookSearchState();
+  _BookSearchState createState() => _BookSearchState(bookList);
 }
 
 
 class _BookSearchState extends State<BookSearch> {
-
-  List<Book> BookList = [BookFactory().makeBook("title", "description", "author", "ISBN10", "ISBN13", "release", "edition", "bestSeller", "topRated", "rating", "reviewCount", "price")];
-
+  _BookSearchState(this.BookList);
+  List<Book> BookList;
   @override
   Widget build(BuildContext context){
 
