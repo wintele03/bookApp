@@ -1,18 +1,21 @@
-import 'package:csv/csv.dart';
-import 'package:flutter/services.dart';
-
+import 'dart:io';
 List<List<String>> csvData = [];
 
-Future<List<List<String>>> readInCSV() async {
-    String result = await rootBundle.loadString(
-        "assets/Amazon Books Data.csv",
-    );
-    List<List<String>> rows = const CsvToListConverter().convert(result);
-    List<List<String>> stringRows = rows.map((row) => row.map((cell) => cell.toString()).toList()).toList();
-    return stringRows;
+String readInCSVFile() {
+    final File file = File('assets/Amazon Books Data.csv');
+    return file.readAsStringSync();
 }
 
-Future<void> loadCSV() async {
-    List<List<String>> csvDataLoadIn = await readInCSV();
-    csvData = csvDataLoadIn;
+List<List<String>> parseCSVData() {
+    String csvContent = readInCSVFile();
+    List<String> lines = csvContent.split('\n');
+
+    for (String line in lines) {
+        List<String> row = line.split(',');
+        csvData.add(row);
+    }
+
+    return csvData;
 }
+
+
