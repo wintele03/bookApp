@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'Book.dart';
 
 class BookFactory{
@@ -53,10 +51,9 @@ class BookFactory{
     return Book(title, description, author, ISBN, ISBN13, date, editionNum, best, top, rate, reviewNum, cost);
   }
   List<Book> makeBookList(List<List<String>> input){
-    String title;
 
     List<Book> bookList = [];
-    for(int i = 1; i < 469; i++){
+    for(int i = 1; i < 468; i++){
 
       bookList.add(makeBook(input[i][0], input[i][1], input[i][2], input[i][3], input[i][4], input[i][5], input[i][6], input[i][7], input[i][8], input[i][9], input[i][10], input[i][11]));
     }
