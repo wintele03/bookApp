@@ -1,4 +1,5 @@
 import 'dart:core';
+import 'package:bookapp/SearchBooks.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:bookapp/SearchList.dart';
 import 'Colors.dart';
@@ -17,6 +18,7 @@ class BookSearch extends StatefulWidget {
 
 class _BookSearchState extends State<BookSearch> {
   TextEditingController searchBar = TextEditingController();
+  late SearchBooks books;
   double _kItemExtent = 32.0;
   late List<Book> search;
   List<String> Search = <String>[
@@ -26,6 +28,11 @@ class _BookSearchState extends State<BookSearch> {
     'ISBN-10',
   ];
   int _selectedSearch = 0;
+
+  @override
+  void initState() {
+setSearch();
+  }
 
   void _showDialog(Widget child) {
     showCupertinoModalPopup<void>(
@@ -157,16 +164,16 @@ class _BookSearchState extends State<BookSearch> {
                               onPressed: () async{
                                 switch (_selectedSearch) {
                                   case 0: //'Title',
-
+                                    search = books.searchByTitle(searchBar.text);
                                   //break;
                                   case 1: //'Author',
-
+                                  search = books.searchByAuthor(searchBar.text);
                                   //break;
                                   case 2: //'ISBN-13',
-
+                                  search = books.searchByISBN13(searchBar.text);
                                   //break;
                                   case 3: //'ISBN-10',
-                                    search = await getBooks();
+                                    search = books.searchByISBN10(int.parse(searchBar.text));
                                     break;
                                 }
                                 Navigator.of(context).push(
@@ -184,6 +191,10 @@ class _BookSearchState extends State<BookSearch> {
             )
         )
     );
+  }
+
+  void setSearch() async{
+    books = SearchBooks(await getBooks());
   }
 
   Future<List<Book>> getBooks() async {
