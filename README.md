@@ -2,6 +2,10 @@
 
 A new Flutter project.
 
+# Sources
+
+Flutter API: https://api.flutter.dev/index.html
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.
