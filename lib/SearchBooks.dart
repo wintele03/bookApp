@@ -2,16 +2,20 @@ import 'package:bookapp/Book.dart';
 
 class SearchBooks {
 
-  late List<Book> searchList;
+  late List<Book> searchList = [];
 
-  //delete this later
   late List<Book> listOfBooks;
+
+  SearchBooks(List<Book> books) {
+    listOfBooks = books;
+    searchList = [listOfBooks[0]];
+  }
 
   List<Book> searchByTitle(String title) {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.title.contains(title)) {
+      if(b.title.toLowerCase().contains(title.toLowerCase())) {
         searchList.add(b);
       }
     }
@@ -23,7 +27,7 @@ class SearchBooks {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.description.contains(description)) {
+      if(b.description.toLowerCase().contains(description.toLowerCase())) {
         searchList.add(b);
       }
     }
@@ -35,7 +39,7 @@ class SearchBooks {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.author.contains(author)) {
+      if(b.author.toLowerCase().contains(author.toLowerCase())) {
         searchList.add(b);
       }
     }
@@ -59,7 +63,7 @@ class SearchBooks {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.ISBN13.contains(ISBN13)) {
+      if(b.ISBN13.toLowerCase().contains(ISBN13.toLowerCase())) {
         searchList.add(b);
       }
     }
@@ -96,7 +100,7 @@ class SearchBooks {
 
     for(Book b in listOfBooks) {
 
-      //XOR comparison
+      //not XOR comparison
       if(!(b.bestSeller ^ bestSeller)) {
         searchList.add(b);
       }
@@ -109,9 +113,12 @@ class SearchBooks {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.topRated ^ topRated) {
+
+      //not XOR comparison
+      if(!(b.topRated ^ topRated)) {
         searchList.add(b);
       }
+
     }
 
     return searchList;
