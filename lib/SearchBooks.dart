@@ -2,7 +2,7 @@ import 'package:bookapp/Book.dart';
 
 class SearchBooks {
 
-  late List<Book> searchList;
+  late List<Book> searchList = [book];
 
   //What can I say except: delete this
   final Book book = Book("title", "description", "author", 10, "ISBN13", DateTime.now(), 1, true, true, 4.0, 100, 4.50);
@@ -99,7 +99,7 @@ class SearchBooks {
 
     for(Book b in listOfBooks) {
 
-      //XOR comparison
+      //not XOR comparison
       if(!(b.bestSeller ^ bestSeller)) {
         searchList.add(b);
       }
@@ -112,9 +112,12 @@ class SearchBooks {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.topRated ^ topRated) {
+
+      //not XOR comparison
+      if(!(b.topRated ^ topRated)) {
         searchList.add(b);
       }
+
     }
 
     return searchList;

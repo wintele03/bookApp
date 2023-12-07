@@ -50,12 +50,14 @@ void main() {
 
   test("Test bestSeller search", () {
     compareList.clear();
+
     compareList = s.searchByBestSeller(compareBook.bestSeller);
     assert(compareList.contains(compareBook));
   });
 
   test("Test topRated search", () {
     compareList.clear();
+
     compareList = s.searchByTopRated(compareBook.topRated);
     assert(compareList.contains(compareBook));
   });
