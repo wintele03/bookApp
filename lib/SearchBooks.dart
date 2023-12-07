@@ -159,4 +159,22 @@ class SearchBooks {
 
     return searchList;
   }
+
+  //List will only contain the book itself if the book is the only edition
+  List<Book> hasDifferentEdition(Book book) {
+    List<Book> editionList = [book];
+
+    editionList += searchByTitle(book.title);
+    editionList += searchByAuthor(book.author);
+    searchList.clear();
+    searchList = [book];
+
+    for(int i = 0; i < editionList.length; i++) {
+      if(!searchList.contains(editionList[i])) {
+        searchList.add(editionList[i]);
+      }
+    }
+
+    return searchList;
+  }
 }
