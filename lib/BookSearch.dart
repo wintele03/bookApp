@@ -1,4 +1,6 @@
 import 'dart:core';
+import 'package:flutter/cupertino.dart';
+import 'package:bookapp/SearchList.dart';
 import 'Colors.dart';
 import 'package:flutter/material.dart';
 import 'homePage.dart';
@@ -14,64 +16,179 @@ class BookSearch extends StatefulWidget {
 
 
 class _BookSearchState extends State<BookSearch> {
-  List<Book> BookList = [];
+  TextEditingController searchBar = TextEditingController();
+  double _kItemExtent = 32.0;
+  late List<Book> search;
+  List<String> Search = <String>[
+    'Title',
+    'Author',
+    'ISBN-13',
+    'ISBN-10',
+  ];
+  int _selectedSearch = 0;
 
-  @override
-  void initState() {
-    getBooks();
+  void _showDialog(Widget child) {
+    showCupertinoModalPopup<void>(
+      context: context,
+      builder: (BuildContext context) =>
+          Container(
+            height: 216,
+            padding: const EdgeInsets.only(top: 6.0),
+            // The Bottom margin is provided to align the popup above the system navigation bar.
+            margin: EdgeInsets.only(
+              bottom: MediaQuery
+                  .of(context)
+                  .viewInsets
+                  .bottom,
+            ),
+            // Provide a background color for the popup.
+            color: appColors.Cream,
+            // Use a SafeArea widget to avoid system overlaps.
+            child: SafeArea(
+              top: false,
+              child: child,
+            ),
+          ),
+    );
   }
-  @override
-  Widget build(BuildContext context){
 
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: appColors.darkCream,
         appBar: AppBar(
           backgroundColor: appColors.Orange,
-          title: Text('Search by ISBN: ',style: TextStyle(
+          title: Text('Search by ISBN: ', style: TextStyle(
               color: appColors.Cream
           ),
           ),
         ),
-        body:
-        ListView.builder(
 
-            shrinkWrap: true,
-            padding: EdgeInsets.all(8.0),
-            itemCount: BookList.length,
-            itemBuilder: (BuildContext context, int index) {
-              return Card(
-                  child: Column(
-                      children: <Widget>[
-                        ListTile(
+        body: DefaultTextStyle(
+            style: TextStyle(
+              color: appColors.Lavender,
+              fontSize: 22.0,
+            ),
+            child: Center(
+                child: Column(
+                    children: <Widget>[
+                      SizedBox(height: 30),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          const Text('Search by: '),
+                          CupertinoButton(
 
-                            tileColor: appColors.Cream,
-                            title: Text(BookList[index].title, style: TextStyle(
-                                color: appColors.darkOrange
-                            ),),
-                            subtitle: Text(BookList[index].author, style: TextStyle(
-                                color: appColors.darkOrange
-                            ),),
+                            padding: EdgeInsets.zero,
+                            // Display a CupertinoPicker with list of fruits.
+                            onPressed: () =>
+                                _showDialog(
+                                  CupertinoPicker(
+                                    backgroundColor: appColors.Cream,
+                                    magnification: 1.22,
+                                    squeeze: 1.2,
+                                    useMagnifier: true,
+                                    itemExtent: _kItemExtent,
+                                    // This sets the initial item.
+                                    scrollController: FixedExtentScrollController(
+                                      initialItem: _selectedSearch,
+                                    ),
+                                    // This is called when selected item is changed.
+                                    onSelectedItemChanged: (int selectedItem) {
+                                      setState(() {
+                                        _selectedSearch = selectedItem;
+                                      });
+                                    },
+                                    children:
+                                    List<Widget>.generate(
+                                        Search.length, (int index) {
+                                      return Center(
+                                          child: Text(Search[index],
+                                            style: TextStyle(
+                                                color: appColors.Lavender
+                                            ),));
+                                    }),
+                                  ),
+                                ),
+                            // This displays the selected fruit name.
+                            child: Text(
+                              Search[_selectedSearch],
+                              style: const TextStyle(
+                                  fontSize: 22.0,
+                                  color: appColors.Lavender
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+    Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+    Text(
+    'Search Value', style: TextStyle(
+    color: appColors.Lavender
+    ),
+    ),
+    Container(
+    height: 40,
+    width: 60,
+    child: Center(
+    child:TextField(
+    controller: searchBar,
+    keyboardType: TextInputType.name,
+    cursorColor: appColors.Lavender,
+    ),
+    )
+    )
+                ]
+            ),
+                      Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                  backgroundColor: appColors.Lavender
+                              ),
+                              child: Text('Search',
+                                style: TextStyle(
+                                    color: appColors.Cream
+                                ),
+                              ),
+                              onPressed: () async{
+                                switch (_selectedSearch) {
+                                  case 0: //'Title',
 
+                                  //break;
+                                  case 1: //'Author',
 
+                                  //break;
+                                  case 2: //'ISBN-13',
 
+                                  //break;
+                                  case 3: //'ISBN-10',
+                                    search = await getBooks();
+                                    break;
+                                }
+                                Navigator.of(context).push(
+                                    MaterialPageRoute(
+                                        builder: (BuildContext context) {
+                                          return SearchList(search);
+                                        }));
+                              },
+                            ),
+                          ]
+                      )
 
-
-                        ),
-                      ]
-                  )
-              );
-            }
+                    ]
+                )
+            )
         )
-
     );
-
   }
-  void getBooks() async {
-    BookList.clear();
-    BookList.addAll( BookFactory().makeBookList(await parseCSVData()));
 
-setState(() {
-
-});
+  Future<List<Book>> getBooks() async {
+    List<Book> list = [];
+    list.addAll(BookFactory().makeBookList(await parseCSVData()));
+    return list;
   }
 }
