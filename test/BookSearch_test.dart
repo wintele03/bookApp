@@ -4,79 +4,78 @@ import 'package:bookapp/SearchBooks.dart';
 
 void main() {
 
-  SearchBooks s = SearchBooks();
+  Book book1 = Book("title", "description", "author", 1, "ISBN13", DateTime.now(), 1, true, false, 0.0, 5, 200.5);
+  Book book2 = Book("title2", "description2", "author2", 2, "ISBN132", DateTime.utc(20203, 12, 1), 4, false, true, 1.0, 7, 250.5);
+  List<Book> bookList = [book1, book2];
+  SearchBooks s = SearchBooks(bookList);
 
-  //replace with bookList
-  List<Book> bookList = s.listOfBooks;
   List<Book> compareList = [bookList[0]];
-
-  Book compareBook = bookList[0];
 
   test("Test title search", () {
     compareList.clear();
-    compareList = s.searchByTitle(compareBook.title);
-    assert(compareList.contains(compareBook));
+    compareList = s.searchByTitle(book1.title);
+    assert(compareList.contains(book1));
   });
 
   test("Test description search", () {
     compareList.clear();
-    compareList = s.searchByDescription(compareBook.description);
-    assert(compareList.contains(compareBook));
+    compareList = s.searchByDescription(book1.description);
+    assert(compareList.contains(book1));
   });
 
   test("Test author search", () {
     compareList.clear();
-    compareList = s.searchByAuthor(compareBook.author);
-    assert(compareList.contains(compareBook));
+    compareList = s.searchByAuthor(book1.author);
+    assert(compareList.contains(book1));
   });
 
   test("Test ISBN10 search", () {
     compareList.clear();
-    compareList = s.searchByISBN10(compareBook.ISBN10);
-    assert(compareList.contains(compareBook));
+    compareList = s.searchByISBN10(book1.ISBN10);
+    assert(compareList.contains(book1));
   });
 
   test("Test ISBN13 search", () {
     compareList.clear();
-    compareList = s.searchByISBN13(compareBook.ISBN13);
-    assert(compareList.contains(compareBook));
+    compareList = s.searchByISBN13(book1.ISBN13);
+    assert(compareList.contains(book1));
   });
 
   test("Test release search", () {
     compareList.clear();
-    compareList = s.searchByRelease(compareBook.release);
-    assert(compareList.contains(compareBook));
+    compareList = s.searchByRelease(book1.release);
+    assert(compareList.contains(book1));
   });
 
   test("Test bestSeller search", () {
     compareList.clear();
 
-    compareList = s.searchByBestSeller(compareBook.bestSeller);
-    assert(compareList.contains(compareBook));
+    compareList = s.searchByBestSeller(book1.bestSeller);
+    assert(compareList.contains(book1));
   });
 
   test("Test topRated search", () {
     compareList.clear();
 
-    compareList = s.searchByTopRated(compareBook.topRated);
-    assert(compareList.contains(compareBook));
+    compareList = s.searchByTopRated(book1.topRated);
+    assert(compareList.contains(book1));
   });
 
   test("Test rating search", () {
     compareList.clear();
-    compareList = s.searchByRating(compareBook.rating);
-    assert(compareList.contains(compareBook));
+    compareList = s.searchByRating(book1.rating);
+    assert(compareList.contains(book1));
   });
 
   test("Test reviewCount search", () {
     compareList.clear();
-    compareList = s.searchByReviewCount(compareBook.reviewCount);
-    assert(compareList.contains(compareBook));
+    compareList = s.searchByReviewCount(book1.reviewCount);
+    assert(compareList.contains(book1));
   });
 
   test("Test price search", () {
     compareList.clear();
-    compareList = s.searchByPrice(compareBook.price);
-    assert(compareList.contains(compareBook));
+    compareList = s.searchByPrice(book1.price);
+    assert(compareList.contains(book1));
   });
 }

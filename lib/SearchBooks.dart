@@ -2,19 +2,20 @@ import 'package:bookapp/Book.dart';
 
 class SearchBooks {
 
-  late List<Book> searchList = [book];
+  late List<Book> searchList = [];
 
-  //What can I say except: delete this
-  final Book book = Book("title", "description", "author", 10, "ISBN13", DateTime.now(), 1, true, true, 4.0, 100, 4.50);
+  late List<Book> listOfBooks;
 
-  //delete this later, replace "listOfBooks" with whatever stores book objects
-  late List<Book> listOfBooks = [book, book];
+  SearchBooks(List<Book> books) {
+    listOfBooks = books;
+    searchList = [listOfBooks[0]];
+  }
 
   List<Book> searchByTitle(String title) {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.title.contains(title)) {
+      if(b.title.toLowerCase().contains(title.toLowerCase())) {
         searchList.add(b);
       }
     }
@@ -26,7 +27,7 @@ class SearchBooks {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.description.contains(description)) {
+      if(b.description.toLowerCase().contains(description.toLowerCase())) {
         searchList.add(b);
       }
     }
@@ -38,7 +39,7 @@ class SearchBooks {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.author.contains(author)) {
+      if(b.author.toLowerCase().contains(author.toLowerCase())) {
         searchList.add(b);
       }
     }
@@ -62,7 +63,7 @@ class SearchBooks {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.ISBN13.contains(ISBN13)) {
+      if(b.ISBN13.toLowerCase().contains(ISBN13.toLowerCase())) {
         searchList.add(b);
       }
     }
