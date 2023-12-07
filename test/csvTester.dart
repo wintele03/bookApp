@@ -4,13 +4,13 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test("ensure data has been loaded", () {
-    parseCSVData();
+  test("ensure data has been loaded", () async{
+    await parseCSVData();
     assert(csvData.isNotEmpty == true);
   });
 
-  test("Display first book in list", () {
-    parseCSVData();
+  test("Display first book in list", () async{
+    await parseCSVData();
     assert(csvData[2][0] == "Cracking the Coding Interview");
     assert(csvData[2][1] == "189 Programming Questions and Solutions");
     assert(csvData[2][2] == "Gayle Laakmann McDowell");

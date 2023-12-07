@@ -4,19 +4,22 @@ import 'package:flutter/material.dart';
 import 'homePage.dart';
 import 'Book.dart';
 import 'BookFactory.dart';
-
+import 'csvParser.dart';
 class BookSearch extends StatefulWidget {
-  List<Book> bookList;
-  BookSearch(this.bookList);
+
 
   @override
-  _BookSearchState createState() => _BookSearchState(bookList);
+   _BookSearchState createState() => _BookSearchState();
 }
 
 
 class _BookSearchState extends State<BookSearch> {
-  _BookSearchState(this.BookList);
-  List<Book> BookList;
+  List<Book> BookList = [];
+
+  @override
+  void initState() {
+    getBooks();
+  }
   @override
   Widget build(BuildContext context){
 
@@ -24,7 +27,7 @@ class _BookSearchState extends State<BookSearch> {
         backgroundColor: appColors.darkCream,
         appBar: AppBar(
           backgroundColor: appColors.Orange,
-          title: Text('Upcoming Deadlines: ',style: TextStyle(
+          title: Text('Search by ISBN: ',style: TextStyle(
               color: appColors.Cream
           ),
           ),
@@ -63,5 +66,12 @@ class _BookSearchState extends State<BookSearch> {
     );
 
   }
+  void getBooks() async {
+    BookList.clear();
+    BookList.addAll( BookFactory().makeBookList(await parseCSVData()));
 
+setState(() {
+
+});
+  }
 }
