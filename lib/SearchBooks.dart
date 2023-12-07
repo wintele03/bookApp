@@ -4,8 +4,11 @@ class SearchBooks {
 
   late List<Book> searchList;
 
-  //delete this later
-  late List<Book> listOfBooks;
+  //What can I say except: delete this
+  final Book book = Book("title", "description", "author", 10, "ISBN13", DateTime.now(), 1, true, true, 4.0, 100, 4.50);
+
+  //delete this later, replace "listOfBooks" with whatever stores book objects
+  late List<Book> listOfBooks = [book, book];
 
   List<Book> searchByTitle(String title) {
     searchList.clear();
