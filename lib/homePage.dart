@@ -6,12 +6,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'Book.dart';
 import 'BookFactory.dart';
-
 import 'Colors.dart';
 
 class Home extends StatelessWidget {
 
-List<Book> bookList = BookFactory().makeBookList(parseCSVData());
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -59,7 +58,7 @@ List<Book> bookList = BookFactory().makeBookList(parseCSVData());
                                     Navigator.of(context).push(
                                         MaterialPageRoute(builder: (
                                             BuildContext context) {
-                                         return BookSearch(bookList);
+                                         return BookSearch();
                                         }));
                                   },
                                 ),
@@ -71,4 +70,7 @@ List<Book> bookList = BookFactory().makeBookList(parseCSVData());
         )
     );
   }
+// List<Book> getBooks(){
+//   return BookFactory().makeBookList(parseCSVData());
+// }
 }
