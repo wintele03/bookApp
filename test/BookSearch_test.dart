@@ -95,6 +95,7 @@ void main() {
     compareList.clear();
 
     compareList = s.hasDifferentEdition(book1);
+
     assert(compareList.contains(book1) && compareList.length == 2);
   });
 }
