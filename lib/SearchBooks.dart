@@ -71,11 +71,11 @@ class SearchBooks {
     return searchList;
   }
 
-  List<Book> searchByRelease(DateTime release) {
+  List<Book> searchByRelease(String release) {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.release.toString().contains(release.toString())) {
+      if(b.release.toString().contains(release)) {
         searchList.add(b);
       }
     }

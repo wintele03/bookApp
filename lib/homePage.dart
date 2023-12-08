@@ -3,6 +3,7 @@ import 'BookSearch.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'Colors.dart';
+import 'AdvBookSearch.dart';
 import 'Youtube Videos/youtubeVideos.dart';
 
 class Home extends StatelessWidget {
@@ -87,7 +88,37 @@ class Home extends StatelessWidget {
                                         }));
                                   },
                                 ),
-                              )
+                              ),
+                              SizedBox(
+                                height: 20,
+                              ),
+                              SizedBox(
+                                width: 250,
+                                height: 60,
+                                child: ElevatedButton.icon(
+                                  style: ElevatedButton.styleFrom(
+                                      shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                              25.0)
+                                      ),
+                                      backgroundColor: appColors.Red
+                                  ),
+                                  icon: Icon(Icons.settings,
+                                      color: appColors.deepBlue),
+                                  label: Text('Advanced Book Search', style:
+                                  TextStyle(
+                                      color: appColors.deepBlue
+                                  ),
+                                  ),
+                                  onPressed: () {
+                                    Navigator.of(context).push(
+                                        MaterialPageRoute(builder: (
+                                            BuildContext context) {
+                                          return AdvBookSearch();
+                                        }));
+                                  },
+                                ),
+                              ),
                             ]
                         )
                     )

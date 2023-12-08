@@ -65,7 +65,7 @@ setSearch();
         backgroundColor: appColors.darkCream,
         appBar: AppBar(
           backgroundColor: appColors.Orange,
-          title: Text('Search by ISBN: ', style: TextStyle(
+          title: Text('Basic Search: ', style: TextStyle(
               color: appColors.Cream
           ),
           ),

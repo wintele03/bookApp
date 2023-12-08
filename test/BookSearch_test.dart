@@ -52,7 +52,7 @@ void main() {
   test("Test release search", () {
     compareList.clear();
 
-    compareList = s.searchByRelease(book1.release);
+    compareList = s.searchByRelease(book1.release.toString());
     assert(compareList.contains(book1) && compareList.length == 2);
   });
 
