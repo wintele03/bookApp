@@ -64,13 +64,7 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
           ),
         ),
 
-        body: DefaultTextStyle(
-            style: TextStyle(
-              color: appColors.Lavender,
-              fontSize: 22.0,
-            ),
-            child: Center(
-                child: Column(
+        body: ListView(
                     children: <Widget>[
                       SizedBox(height: 30),
                       Row(
@@ -394,9 +388,8 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
 
                     ]
                 )
-            )
-        )
-    );
+            );
+
   }
 
   void setSearch() async{
