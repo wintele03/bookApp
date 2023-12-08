@@ -52,7 +52,6 @@ class SearchBooks {
     listToSearch = listOfBooks;
     if(bookList != null) {
       listToSearch = bookList;
-      print(bookList.length);
     }
 
     print(listToSearch.length);
@@ -224,13 +223,10 @@ class SearchBooks {
   //List will only contain the book itself if the book is the only edition
   List<Book> hasDifferentEdition(Book book) {
     List<Book> titleList;
-    List<Book> authorList;
 
     titleList = searchByTitle(book.title, null);
-    print(titleList.length);
-    authorList = searchByAuthor(book.author, titleList);
 
 
-    return authorList;
+    return titleList;
   }
 }
