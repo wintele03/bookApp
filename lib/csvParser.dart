@@ -1,5 +1,5 @@
 import 'dart:io';
-
+import 'package:csv/csv.dart';
 import 'package:flutter/services.dart';
 
 
@@ -10,12 +10,19 @@ List<List<String>> csvData = [];
 //     return file.readAsStringSync();
 // }
 
+
 Future<List<List<String>>> parseCSVData() async {
     String csvContent = await rootBundle.loadString("assets/Amazon Books Data.csv");
-    List<String> lines = csvContent.split('\n');
+    List<List<String>> csvData= [];
+    List<List<dynamic>> csvList = const CsvToListConverter().convert(csvContent);
 
-    for (String line in lines) {
-        List<String> row = line.split(',');
+    for (List<dynamic> book in csvList) {
+        List<String> row = [];
+        for(dynamic field in book) {
+
+            row.add(field.toString());
+
+        }
         csvData.add(row);
     }
 
