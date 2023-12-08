@@ -1,4 +1,6 @@
 import 'dart:core';
+import 'package:bookapp/DisplayBook.dart';
+
 import 'Colors.dart';
 import 'package:flutter/material.dart';
 import 'homePage.dart';
@@ -45,8 +47,15 @@ class _SearchListState extends State<SearchList> {
                           ),),
                           subtitle: Text(widget.search[index].author, style: TextStyle(
                               color: appColors.darkOrange
-                          ),),
-
+                          ),
+                          ),
+                          onTap: (){
+                            Navigator.of(context).push(
+                                MaterialPageRoute(
+                                    builder: (BuildContext context) {
+                                      return DisplayBook(widget.search[index]);
+                                    }));
+                          },
                         ),
                       ]
                   )
