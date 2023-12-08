@@ -40,7 +40,7 @@ class _SearchListState extends State<SearchList> {
                         ListTile(
 
                           tileColor: appColors.Cream,
-                          title: Text(widget.search[index].title, style: TextStyle(
+                          title: Text(widget.search[index].title + " " + widget.search[index].edition.toString(), style: TextStyle(
                               color: appColors.darkOrange
                           ),),
                           subtitle: Text(widget.search[index].author, style: TextStyle(

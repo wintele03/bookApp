@@ -101,7 +101,7 @@ class SearchBooks {
     for(Book b in listOfBooks) {
 
       //not XOR comparison
-      if(!(b.bestSeller ^ bestSeller)) {
+      if(b.bestSeller == bestSeller) {
         searchList.add(b);
       }
     }
@@ -115,7 +115,7 @@ class SearchBooks {
     for(Book b in listOfBooks) {
 
       //not XOR comparison
-      if(!(b.topRated ^ topRated)) {
+      if(b.topRated == topRated) {
         searchList.add(b);
       }
 

@@ -8,7 +8,7 @@ List<Book> Search(String title, String description, String author, String ISBN10
     String bestSeller, String topRated, String rating, String reviewCount, String price, SearchBooks books) {
   List<Book> list = books.listOfBooks;
   if(title != ""){
-      list = books.searchByTitle(title);
+      list = and(list,books.searchByTitle(title));
     }
 
   if(description != ""){
@@ -60,7 +60,7 @@ List<Book> Search(String title, String description, String author, String ISBN10
     else{
       TR = false;
     }
-      list = and(list, books.searchByBestSeller(TR));
+      list = and(list, books.searchByTopRated(TR));
     }
   }
   if (rating != ""){

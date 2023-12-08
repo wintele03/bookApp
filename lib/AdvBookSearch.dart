@@ -3,6 +3,7 @@ import 'package:bookapp/SearchBooks.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:bookapp/SearchList.dart';
 import 'Colors.dart';
+import 'MultiFieldSearch.dart';
 import 'package:flutter/material.dart';
 import 'homePage.dart';
 import 'Book.dart';
@@ -20,8 +21,19 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
   TextEditingController title = TextEditingController();
   TextEditingController author = TextEditingController();
   TextEditingController description = TextEditingController();
-
+  TextEditingController edition = TextEditingController();
+  TextEditingController ISBN13 = TextEditingController();
+  TextEditingController ISBN10 = TextEditingController();
+  TextEditingController release = TextEditingController();
+  TextEditingController rating = TextEditingController();
+  TextEditingController reviewCount = TextEditingController();
+  TextEditingController price = TextEditingController();
+  bool? BSt = false;
+  bool? BSf = false;
+  bool? TRt = false;
+  bool? TRf = false;
   late SearchBooks books;
+  MultiFieldSearch MFS = MultiFieldSearch();
   late List<Book> search;
 
   @override
@@ -31,6 +43,17 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
 
   @override
   Widget build(BuildContext context) {
+    Color getColor(Set<MaterialState> states) {
+      const Set<MaterialState> interactiveStates = <MaterialState>{
+        MaterialState.pressed,
+        MaterialState.hovered,
+        MaterialState.focused,
+      };
+      if (states.any(interactiveStates.contains)) {
+        return appColors.Blue;
+      }
+      return appColors.Lavender;
+    }
     return Scaffold(
         backgroundColor: appColors.darkCream,
         appBar: AppBar(
@@ -53,7 +76,7 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
-                          const Text('Title: '),
+                          const Text('Search By: '),
 
                         ],
                       ),
@@ -61,7 +84,7 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              'Search Value: ', style: TextStyle(
+                              'Title: ', style: TextStyle(
                                 color: appColors.Lavender
                             ),
                             ),
@@ -70,11 +93,263 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                                 width: 60,
                                 child: Center(
                                   child:TextField(
-                                    controller: searchBar,
+                                    controller: title,
                                     keyboardType: TextInputType.name,
                                     cursorColor: appColors.Lavender,
                                   ),
                                 )
+                            ),Text(
+                              'Edition: ', style: TextStyle(
+                                color: appColors.Lavender
+                            ),
+                            ),
+                            Container(
+                                height: 40,
+                                width: 60,
+                                child: Center(
+                                  child:TextField(
+                                    controller: edition,
+                                    keyboardType: TextInputType.name,
+                                    cursorColor: appColors.Lavender,
+                                  ),
+                                )
+                            )
+                          ]
+                      ),
+                      Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'Author: ', style: TextStyle(
+                                color: appColors.Lavender
+                            ),
+                            ),
+                            Container(
+                                height: 40,
+                                width: 60,
+                                child: Center(
+                                  child:TextField(
+                                    controller: author,
+                                    keyboardType: TextInputType.name,
+                                    cursorColor: appColors.Lavender,
+                                  ),
+                                )
+                            )
+                          ]
+                      ),
+                      Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'Description: ', style: TextStyle(
+                                color: appColors.Lavender
+                            ),
+                            ),
+                            Container(
+                                height: 40,
+                                width: 60,
+                                child: Center(
+                                  child:TextField(
+                                    controller: description,
+                                    keyboardType: TextInputType.name,
+                                    cursorColor: appColors.Lavender,
+                                  ),
+                                )
+                            )
+                          ]
+                      ),
+                      Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'ISBN: 13 ', style: TextStyle(
+                                color: appColors.Lavender
+                            ),
+                            ),
+                            Container(
+                                height: 40,
+                                width: 60,
+                                child: Center(
+                                  child:TextField(
+                                    controller: ISBN13,
+                                    keyboardType: TextInputType.name,
+                                    cursorColor: appColors.Lavender,
+                                  ),
+                                )
+                            ),
+                            Text(
+                              '10 ', style: TextStyle(
+                                color: appColors.Lavender
+                            ),
+                            ),
+                            Container(
+                                height: 40,
+                                width: 60,
+                                child: Center(
+                                  child:TextField(
+                                    controller: ISBN10,
+                                    keyboardType: TextInputType.name,
+                                    cursorColor: appColors.Lavender,
+                                  ),
+                                )
+                            )
+                          ]
+                      ),
+                      Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'Release: ', style: TextStyle(
+                                color: appColors.Lavender
+                            ),
+                            ),
+                            Container(
+                                height: 40,
+                                width: 60,
+                                child: Center(
+                                  child:TextField(
+                                    controller: release,
+                                    keyboardType: TextInputType.name,
+                                    cursorColor: appColors.Lavender,
+                                  ),
+                                )
+                            )
+                          ]
+                      ),
+                      Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'Rating: ', style: TextStyle(
+                                color: appColors.Lavender
+                            ),
+                            ),
+                            Container(
+                                height: 40,
+                                width: 60,
+                                child: Center(
+                                  child:TextField(
+                                    controller: rating,
+                                    keyboardType: TextInputType.name,
+                                    cursorColor: appColors.Lavender,
+                                  ),
+                                )
+                            )
+                          ]
+                      ),
+                      Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'Review Count: ', style: TextStyle(
+                                color: appColors.Lavender
+                            ),
+                            ),
+                            Container(
+                                height: 40,
+                                width: 60,
+                                child: Center(
+                                  child:TextField(
+                                    controller: reviewCount,
+                                    keyboardType: TextInputType.name,
+                                    cursorColor: appColors.Lavender,
+                                  ),
+                                )
+                            )
+                          ]
+                      ),
+                      Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'Price: ', style: TextStyle(
+                                color: appColors.Lavender
+                            ),
+                            ),
+                            Container(
+                                height: 40,
+                                width: 60,
+                                child: Center(
+                                  child:TextField(
+                                    controller: price,
+                                    keyboardType: TextInputType.name,
+                                    cursorColor: appColors.Lavender,
+                                  ),
+                                )
+                            )
+                          ]
+                      ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      'Best Seller? Y', style: TextStyle(
+                        color: appColors.Lavender
+                    ),
+                    ),
+                    Checkbox(
+            checkColor: appColors.Cream,
+            fillColor: MaterialStateProperty.resolveWith(getColor),
+          value: BSt,
+          onChanged: (bool? value) {
+            setState(() {
+              BSf = false;
+              BSt = value!;
+            });
+          },
+        ),
+                    Text(
+                      'N', style: TextStyle(
+                        color: appColors.Lavender
+                    ),
+                    ),
+                    Checkbox(
+                      checkColor: appColors.Cream,
+                      fillColor: MaterialStateProperty.resolveWith(getColor),
+                      value: BSf,
+                      onChanged: (bool? value) {
+                        setState(() {
+                          BSt = false;
+                          BSf = value!;
+                        });
+                      },
+                    )
+                ]
+            ),
+                      Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'Top Rated? Y', style: TextStyle(
+                                color: appColors.Lavender
+                            ),
+                            ),
+                            Checkbox(
+                              checkColor: appColors.Cream,
+                              fillColor: MaterialStateProperty.resolveWith(getColor),
+                              value: TRt,
+                              onChanged: (bool? value) {
+                                setState(() {
+                                  TRf = false;
+                                  TRt = value!;
+                                });
+                              },
+                            ),
+                            Text(
+                              'N', style: TextStyle(
+                                color: appColors.Lavender
+                            ),
+                            ),
+                            Checkbox(
+                              checkColor: appColors.Cream,
+                              fillColor: MaterialStateProperty.resolveWith(getColor),
+                              value: TRf,
+                              onChanged: (bool? value) {
+                                setState(() {
+                                  TRt = false;
+                                  TRf = value!;
+                                });
+                              },
                             )
                           ]
                       ),
@@ -91,36 +366,22 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                                 ),
                               ),
                               onPressed: () async{
-                                switch (_selectedSearch) {
-                                  case 0: //'Title',
-                                    search = books.searchByTitle(searchBar.text);
-                                //break;
-                                  case 1: //'Author',
-                                    search = books.searchByAuthor(searchBar.text);
-                                //break;
-                                  case 2: //'ISBN-13',
-                                    search = books.searchByISBN13(searchBar.text);
-                                //break;
-                                  case 3: //'ISBN-10',
-                                    search = books.searchByISBN10(int.parse(searchBar.text));
-                                    break;
-                                  case 4: //description
-                                    search = books.searchByDescription(searchBar.text);
-                                    break;
-                                  case 5: //Release
-                                    search = books.searchByRelease(searchBar.text);
-                                    break;
-                                  case 6: //Rating
-                                    search = books.searchByRating(double.parse(searchBar.text));
-                                    break;
-                                  case 7://Review Count
-                                    search = books.searchByReviewCount(int.parse(searchBar.text));
-                                    break;
-                                  case 8://Price
-                                    search = books.searchByPrice(double.parse(searchBar.text));
-                                    break;
-
+                                String BS = "";
+                                String TR = "";
+                                if(BSt == true){
+                                  BS = "true";
                                 }
+                                else if(BSf == true){
+                                  BS = "false";
+                                }
+                                if(TRt == true){
+                                  TR = "true";
+                                }
+                                else if(TRf == true){
+                                  TR = "false";
+                                }
+
+                                search = MFS.Search(title.text, description.text, author.text, ISBN10.text, ISBN13.text, release.text, edition.text, BS, TR, rating.text, reviewCount.text, price.text, books);
                                 Navigator.of(context).push(
                                     MaterialPageRoute(
                                         builder: (BuildContext context) {
