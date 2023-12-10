@@ -23,36 +23,24 @@ class _DisplayAlarms extends State<DisplayAlarms> {
       appBar: AppBar(
         backgroundColor: appColors.Blue,
         title: Text(
-          'All Available Alarms: ',
+          'Available Alarms: ',
           style: TextStyle(color: appColors.Cream),
         ),
       ),
-      body: ListView.builder(
+      body: alarms.isEmpty
+          ? Center(child: Text('No alarms available'))
+          : ListView.builder(
         shrinkWrap: true,
         padding: EdgeInsets.all(8.0),
         itemCount: alarms.length,
         itemBuilder: (BuildContext context, int index) {
           return Card(
-            child: Column(
-              children: <Widget>[
-                ListTile(
-                  tileColor: appColors.Cream,
-                  trailing: IconButton(
-                    icon: Icon(
-                      Icons.delete,
-                      color: appColors.darkBlue,
-                    ),
-                    onPressed: () {
-                      // Handle delete action
-                      // You can implement your logic here
-                    },
-                  ),
-                  title: Text(
-                    alarms[index],
-                    style: TextStyle(color: appColors.deepBlue),
-                  ),
-                )
-              ],
+            child: ListTile(
+              tileColor: appColors.Cream,
+              title: Text(
+                alarms[index],
+                style: TextStyle(color: appColors.deepBlue),
+              ),
             ),
           );
         },
@@ -61,7 +49,11 @@ class _DisplayAlarms extends State<DisplayAlarms> {
   }
 
   Future<void> getAlarms() async {
-    alarms = AlarmLogic.getAlarms();
-    setState(() {});
+    List<String> fetchedAlarms = await AlarmLogic.getAlarms();
+    print("Fetched Alarms: $fetchedAlarms");
+    setState(() {
+      alarms = fetchedAlarms;
+      print("State updated. Alarms: $alarms");
+    });
   }
 }

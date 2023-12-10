@@ -31,10 +31,7 @@ class _AlarmApp extends State<AlarmApp> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: appColors.Blue,
               ),
-              child: Text(
-                'Display Your Alarms',
-                style: TextStyle(color: appColors.Cream),
-              ),
+              child: Text('Display Your Alarms', style: TextStyle(color: appColors.Cream),),
               onPressed: () {
                 Navigator.of(context).push(MaterialPageRoute(
                   builder: (BuildContext context) {
