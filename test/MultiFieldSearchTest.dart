@@ -17,7 +17,7 @@ void main() {
   List<Book> compareList = [];
 
   test("empty search", () {
-    compareList = Mf.Search("", "", "", "", "", "", "", "", "", "", "", "", s);
+    compareList = Mf.Search("", "", "", "", "", "", "", "", "", 0, s);
     assert(compareList.contains(book1));
     assert(compareList.contains(book2));
     assert(compareList.contains(book3));
@@ -25,14 +25,14 @@ void main() {
   );
 
   test("two field search", () {
-    compareList = Mf.Search("titl", "description", "", "", "", "", "", "", "", "", "", "", s);
+    compareList = Mf.Search("titl", "description", "", "", "", "", "", "", "", 0, s);
     assert(compareList.contains(book1));
     assert(compareList.contains(book2));
     assert(!compareList.contains(book3));
   }
   );
   test("nothing search", () {
-    compareList = Mf.Search("titl", "description", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", s);
+    compareList = Mf.Search("titl", "description", "x", "x", "x", "x", "x", "x", "x", 0, s);
     assert(!compareList.contains(book1));
     assert(!compareList.contains(book2));
     assert(!compareList.contains(book3));

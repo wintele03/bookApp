@@ -25,9 +25,6 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
   TextEditingController ISBN13 = TextEditingController();
   TextEditingController ISBN10 = TextEditingController();
   TextEditingController release = TextEditingController();
-  TextEditingController rating = TextEditingController();
-  TextEditingController reviewCount = TextEditingController();
-  TextEditingController price = TextEditingController();
   bool? BSt = false;
   bool? BSf = false;
   bool? TRt = false;
@@ -35,12 +32,46 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
   late SearchBooks books;
   MultiFieldSearch MFS = MultiFieldSearch();
   late List<Book> search;
+  int _selectedSort = 0;
+  double _kItemExtent = 32.0;
+  List<String> sort = <String>[
+    'None',
+    'Price (High - Low)',
+    'Review Count (High - Low)',
+    'Rating (High - Low)',
+    'Price (Low - High)',
+    'Review Count (Low - High)',
+    'Rating (Low - High)',
+  ];
 
   @override
   void initState() {
     setSearch();
   }
-
+  void _showDialog(Widget child) {
+    showCupertinoModalPopup<void>(
+      context: context,
+      builder: (BuildContext context) =>
+          Container(
+            height: 216,
+            padding: const EdgeInsets.only(top: 6.0),
+            // The Bottom margin is provided to align the popup above the system navigation bar.
+            margin: EdgeInsets.only(
+              bottom: MediaQuery
+                  .of(context)
+                  .viewInsets
+                  .bottom,
+            ),
+            // Provide a background color for the popup.
+            color: appColors.Cream,
+            // Use a SafeArea widget to avoid system overlaps.
+            child: SafeArea(
+              top: false,
+              child: child,
+            ),
+          ),
+    );
+  }
   @override
   Widget build(BuildContext context) {
     Color getColor(Set<MaterialState> states) {
@@ -214,65 +245,55 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              'Rating: ', style: TextStyle(
+                              'Sort By: ', style: TextStyle(
                                 color: appColors.Lavender
                             ),
                             ),
-                            Container(
-                                height: 40,
-                                width: 60,
-                                child: Center(
-                                  child:TextField(
-                                    controller: rating,
-                                    keyboardType: TextInputType.name,
-                                    cursorColor: appColors.Lavender,
+                            CupertinoButton(
+
+                              padding: EdgeInsets.zero,
+                              // Display a CupertinoPicker with list of fruits.
+                              onPressed: () =>
+                                  _showDialog(
+                                    CupertinoPicker(
+                                      backgroundColor: appColors.Cream,
+                                      magnification: 1.22,
+                                      squeeze: 1.2,
+                                      useMagnifier: true,
+                                      itemExtent: _kItemExtent,
+                                      // This sets the initial item.
+                                      scrollController: FixedExtentScrollController(
+                                        initialItem: _selectedSort,
+                                      ),
+                                      // This is called when selected item is changed.
+                                      onSelectedItemChanged: (int selectedItem) {
+                                        setState(() {
+                                          _selectedSort = selectedItem;
+                                        });
+                                      },
+                                      children:
+                                      List<Widget>.generate(
+                                          sort.length, (int index) {
+                                        return Center(
+                                            child: Text(sort[index],
+                                              style: TextStyle(
+                                                  color: appColors.Lavender
+                                              ),));
+                                      }),
+                                    ),
                                   ),
-                                )
-                            )
+                              // This displays the selected fruit name.
+                              child: Text(
+                                sort[_selectedSort],
+                                style: const TextStyle(
+                                    fontSize: 22.0,
+                                    color: appColors.Lavender
+                                ),
+                              ),
+                            ),
                           ]
                       ),
-                      Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              'Review Count: ', style: TextStyle(
-                                color: appColors.Lavender
-                            ),
-                            ),
-                            Container(
-                                height: 40,
-                                width: 60,
-                                child: Center(
-                                  child:TextField(
-                                    controller: reviewCount,
-                                    keyboardType: TextInputType.name,
-                                    cursorColor: appColors.Lavender,
-                                  ),
-                                )
-                            )
-                          ]
-                      ),
-                      Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              'Price: ', style: TextStyle(
-                                color: appColors.Lavender
-                            ),
-                            ),
-                            Container(
-                                height: 40,
-                                width: 60,
-                                child: Center(
-                                  child:TextField(
-                                    controller: price,
-                                    keyboardType: TextInputType.name,
-                                    cursorColor: appColors.Lavender,
-                                  ),
-                                )
-                            )
-                          ]
-                      ),
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -375,7 +396,7 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                                   TR = "false";
                                 }
 
-                                search = MFS.Search(title.text, description.text, author.text, ISBN10.text, ISBN13.text, release.text, edition.text, BS, TR, rating.text, reviewCount.text, price.text, books);
+                                search = MFS.Search(title.text, description.text, author.text, ISBN10.text, ISBN13.text, release.text, edition.text, BS, TR, _selectedSort, books);
                                 Navigator.of(context).push(
                                     MaterialPageRoute(
                                         builder: (BuildContext context) {

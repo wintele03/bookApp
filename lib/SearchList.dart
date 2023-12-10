@@ -45,7 +45,7 @@ class _SearchListState extends State<SearchList> {
                           title: Text(widget.search[index].title + " " + widget.search[index].edition.toString(), style: TextStyle(
                               color: appColors.darkOrange
                           ),),
-                          subtitle: Text(widget.search[index].author, style: TextStyle(
+                          subtitle: Text(widget.search[index].author.toString(), style: TextStyle(
                               color: appColors.darkOrange
                           ),
                           ),
