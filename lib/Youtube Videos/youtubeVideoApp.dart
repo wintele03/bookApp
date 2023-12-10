@@ -17,6 +17,7 @@ class _YoutubeVideoApp extends State<YoutubeVideoApp> {
   }
 
   void addVideos() {
+    allVideos.clear();
     YoutubePlayerController controller1 = YoutubePlayerController(
       initialVideoId: YoutubePlayer.convertUrlToId("https://www.youtube.com/watch?v=-uleG_Vecis").toString(),
       flags: YoutubePlayerFlags(

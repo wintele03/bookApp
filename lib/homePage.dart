@@ -1,6 +1,7 @@
 import 'dart:core';
+import 'package:bookapp/Sound%20Page/soundPage.dart';
+
 import 'BookSearch.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'Alarm.dart';
 import 'Colors.dart';
@@ -142,6 +143,36 @@ class Home extends StatelessWidget {
                                     Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
                                       return AlarmApp();
                                     }));
+                                  },
+                                ),
+                              ),
+                              SizedBox(
+                                height: 20,
+                              ),
+                              SizedBox(
+                                width: 250,
+                                height: 60,
+                                child: ElevatedButton.icon(
+                                  style: ElevatedButton.styleFrom(
+                                      shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                              25.0)
+                                      ),
+                                      backgroundColor: appColors.Red
+                                  ),
+                                  icon: Icon(Icons.settings,
+                                      color: appColors.deepBlue),
+                                  label: Text('Advanced Book Search', style:
+                                  TextStyle(
+                                      color: appColors.deepBlue
+                                  ),
+                                  ),
+                                  onPressed: () {
+                                    Navigator.of(context).push(
+                                        MaterialPageRoute(builder: (
+                                            BuildContext context) {
+                                          return SoundPage();
+                                        }));
                                   },
                                 ),
                               ),
