@@ -1,12 +1,13 @@
 import 'dart:core';
-import 'package:bookapp/csvParser.dart';
+import 'package:bookapp/Sound%20Page/soundPage.dart';
 
 import 'BookSearch.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'Book.dart';
-import 'BookFactory.dart';
+import 'Alarm.dart';
 import 'Colors.dart';
+import 'AdvBookSearch.dart';
+import 'Youtube Videos/youtubeVideos.dart';
 import 'DisplayBooks.dart';
 
 class Home extends StatelessWidget {
@@ -60,6 +61,119 @@ class Home extends StatelessWidget {
                                         MaterialPageRoute(builder: (
                                             BuildContext context) {
                                          return BookSearch();
+                                        }));
+                                  },
+                                ),
+                              ),
+                              SizedBox(height: 20),
+                              SizedBox(
+                                width: 250,
+                                height: 60,
+                                child: ElevatedButton.icon(
+                                  style: ElevatedButton.styleFrom(
+                                      shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                              25.0)
+                                      ),
+                                      backgroundColor: appColors.Red
+                                  ),
+                                  icon: Icon(Icons.video_library,
+                                      color: appColors.deepBlue),
+                                  label: Text('Videos', style:
+                                  TextStyle(
+                                      color: appColors.deepBlue
+                                  ),
+                                  ),
+                                  onPressed: () {
+                                    Navigator.of(context).push(
+                                        MaterialPageRoute(builder: (
+                                            BuildContext context) {
+                                          return YoutubeVideos();
+                                        }));
+                                  },
+                                ),
+                              ),
+                              SizedBox(
+                                height: 20,
+                              ),
+                              SizedBox(
+                                width: 250,
+                                height: 60,
+                                child: ElevatedButton.icon(
+                                  style: ElevatedButton.styleFrom(
+                                      shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                              25.0)
+                                      ),
+                                      backgroundColor: appColors.Red
+                                  ),
+                                  icon: Icon(Icons.settings,
+                                      color: appColors.deepBlue),
+                                  label: Text('Advanced Book Search', style:
+                                  TextStyle(
+                                      color: appColors.deepBlue
+                                  ),
+                                  ),
+                                  onPressed: () {
+                                    Navigator.of(context).push(
+                                        MaterialPageRoute(builder: (
+                                            BuildContext context) {
+                                          return AdvBookSearch();
+                                        }));
+                                  },
+                                ),
+                              ),
+                              SizedBox(height: 15),
+                              SizedBox(
+                                width: 250,
+                                height: 60,
+                                child: ElevatedButton.icon(
+                                  style: ElevatedButton.styleFrom(
+                                    shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(25.0)
+                                    ),
+                                    backgroundColor: appColors.Blue,
+                                    padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                                  ),
+                                  icon: Icon(Icons.alarm, color: appColors.deepBlue),
+                                  label: Text('Alarms', style:
+                                  TextStyle(
+                                      color: appColors.deepBlue
+                                  ),
+                                  ),
+                                  onPressed: () {
+                                    Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+                                      return AlarmApp();
+                                    }));
+                                  },
+                                ),
+                              ),
+                              SizedBox(
+                                height: 20,
+                              ),
+                              SizedBox(
+                                width: 250,
+                                height: 60,
+                                child: ElevatedButton.icon(
+                                  style: ElevatedButton.styleFrom(
+                                      shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                              25.0)
+                                      ),
+                                      backgroundColor: appColors.Red
+                                  ),
+                                  icon: Icon(Icons.settings,
+                                      color: appColors.deepBlue),
+                                  label: Text('Advanced Book Search', style:
+                                  TextStyle(
+                                      color: appColors.deepBlue
+                                  ),
+                                  ),
+                                  onPressed: () {
+                                    Navigator.of(context).push(
+                                        MaterialPageRoute(builder: (
+                                            BuildContext context) {
+                                          return SoundPage();
                                         }));
                                   },
                                 ),
