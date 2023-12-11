@@ -10,10 +10,8 @@ A new Flutter project.
 - Flutter Preferences: https://pub.dev/packages/shared_preferences
 - Audios Used for Sound Page
   - https://www.youtube.com/watch?v=c_iRx2Un07k
-  - https://www.youtube.com/watch?v=lTRiuFIWV54
-  - https://www.youtube.com/watch?v=ZrKPW5d3idY
-  - https://www.youtube.com/watch?v=hc8Iys3KKLo
-  - https://www.youtube.com/watch?v=_tV5LEBDs7w
+  - https://www.youtube.com/watch?v=ADp9P3p85w0&list=PLLD1frN1SkrxbVhtho-xMIPSzWSNz53Zc
+  - https://www.youtube.com/watch?v=B_v3O5UQg4I
 
 ## Getting Started
 
