@@ -1,5 +1,6 @@
 import 'dart:core';
 import 'package:bookapp/DisplayBook.dart';
+import 'package:bookapp/MoreDetails.dart';
 
 import 'Colors.dart';
 import 'package:flutter/material.dart';
@@ -54,7 +55,7 @@ class _SearchListState extends State<SearchList> {
                             Navigator.of(context).push(
                                 MaterialPageRoute(
                                     builder: (BuildContext context) {
-                                      return DisplayBook(widget.search[index]);
+                                      return MoreDetails(widget.search[index]);
                                     }));
                           },
                         ),

@@ -1,4 +1,5 @@
 import 'dart:core';
+import 'package:bookapp/Colors.dart';
 import 'package:flutter/material.dart';
 import 'Book.dart';
 import 'BookFactory.dart';
@@ -22,10 +23,10 @@ class _MoreDetailsState extends State<MoreDetails> {
   @override
   Widget build(BuildContext context) {
     return Scaffold (
-            backgroundColor: Colors.white,
+            backgroundColor:appColors.Cream,
             appBar: AppBar (
-              title: Text('Book Details', style: TextStyle(color: Colors.blue)),
-              backgroundColor: Colors.white,
+              title: Text('Book Details', style: TextStyle(color: appColors.Cream)),
+              backgroundColor: appColors.Orange,
               centerTitle: true,
             ),
       body: Center (
@@ -34,7 +35,10 @@ class _MoreDetailsState extends State<MoreDetails> {
             Padding (
               padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
               child: Text (
-                widget.moreDetails.title
+                widget.moreDetails.title,
+                style: TextStyle(
+                  color: appColors.Lavender
+                ),
               ),
             ),
             Padding (

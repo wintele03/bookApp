@@ -1,4 +1,5 @@
 import 'dart:core';
+import 'package:bookapp/Colors.dart';
 import 'package:bookapp/MoreDetails.dart';
 import 'package:flutter/material.dart';
 import 'Book.dart';
@@ -24,10 +25,10 @@ class _DisplayBooksState extends State<DisplayBooks> {
   @override
   Widget build(BuildContext context) {
     return Scaffold (
-      backgroundColor: Colors.white,
+      backgroundColor: appColors.darkCream,
       appBar: AppBar(
-        title: Text('Book Details', style: TextStyle(color: Colors.blue)),
-        backgroundColor: Colors.white,
+        title: Text('Book Details', style: TextStyle(color: appColors.Cream)),
+        backgroundColor: appColors.Orange,
         centerTitle: true,
       ),
       body: ListView.builder(
@@ -36,15 +37,15 @@ class _DisplayBooksState extends State<DisplayBooks> {
         itemCount: DisplayBooks.length,
         itemBuilder: (BuildContext context, int i) {
           return Card (
-            color: Colors.white,
+            color: appColors.Cream,
             child: Column (
               children: <Widget>[
                 ListTile(
                   title: Text(DisplayBooks[i].title, style:TextStyle (
-                    color: Colors.blue
+                    color: appColors.Lavender
                   ),),
                   subtitle: Text(DisplayBooks[i].author, style: TextStyle (
-                    color: Colors.blue
+                    color: appColors.Lavender
                   ),),
                   ),
                 SizedBox (height: 15),
@@ -56,11 +57,11 @@ class _DisplayBooksState extends State<DisplayBooks> {
                     shape: RoundedRectangleBorder (
                       borderRadius: BorderRadius.circular(25.0)
                     ),
-                    backgroundColor: Colors.blue,
+                    backgroundColor: appColors.Lavender,
                     padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                   ),
                   child: Text('More Details', style: TextStyle(
-                    color: Colors.blue,
+                    color: appColors.Cream,
                   ),),
                   onPressed: () {
                     Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
@@ -80,6 +81,9 @@ class _DisplayBooksState extends State<DisplayBooks> {
 void getBooks() async {
     DisplayBooks.clear();
     DisplayBooks.addAll(BookFactory().makeBookList(await parseCSVData()));
+    setState(() {
+
+    });
 }
 
 }
