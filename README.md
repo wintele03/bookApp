@@ -4,8 +4,8 @@ A new Flutter project.
 
 # Sources
 
-Flutter API: https://api.flutter.dev/index.html
-TeamW GitHub: https://github.umn.edu/winte877/teamW
+- Flutter API: https://api.flutter.dev/index.html
+- TeamW GitHub: https://github.umn.edu/winte877/teamW
 
 ## Getting Started
 
