@@ -6,7 +6,7 @@ import 'dart:core';
 void main(){
   List<List<String>> input = [["title", "description", "author", "10", "ISBN13", "2023-11-01", "1", "Yes", "Yes", "4.0", "1", "\$1.00"],["title", "description", "author", "x", "ISBN13", "x", "x", "Yxs", "Yxs", "x", "x", "x"]];
   BookFactory Factory = new BookFactory();
-  List<Book> books= Factory.makeBookList(input);
+  List<Book> books = Factory.makeBookList(input);
   final nextBook = books[0];
   test("correct title", () {
     expect("title", nextBook.title);
