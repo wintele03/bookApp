@@ -23,21 +23,13 @@ class _SoundPage extends State<SoundPage> {
         title: "Relaxing Piano Music"
       ),
       AudioTrack(
-        assetPath: "assets/LofiMusic.mp3",
-        title: "Lofi Study Music"
+        assetPath: "assets/magic.mp3",
+        title: "Lofi Song 1"
       ),
       AudioTrack(
-        assetPath: "assets/CozyWinterLofi.mp3",
-        title: "Cozy Winter Lofi Music"
+        assetPath: "assets/TheDeli.mp3",
+        title: "Lofi Song 2"
       ),
-      AudioTrack(
-          assetPath: "assets/NightStudyMix.mp3",
-          title: "Night Study Music"
-      ),
-      AudioTrack(
-          assetPath: "assets/GamerMusic.mp3",
-          title: "Video Game Study Music"
-      )
     ];
 
     for (var track in audioTracks) {

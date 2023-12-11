@@ -68,10 +68,8 @@ flutter:
   assets:
     - assets/Amazon Books Data.csv
     - assets/Piano Audio.mp3
-    - assets/LofiMusic.mp3
-    - assets/CozyWinterLofi.mp3
-    - assets/GamerMusic.mp3
-    - assets/NightStudyMix.mp3
+    - assets/TheDeli.mp3
+    - assets/magic.mp3
 
   uses-material-design: true
 
