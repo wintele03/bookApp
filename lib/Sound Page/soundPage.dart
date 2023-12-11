@@ -1,3 +1,4 @@
+import 'package:bookapp/Sound%20Page/audioTrack.dart';
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
@@ -99,18 +100,4 @@ class _SoundPage extends State<SoundPage> {
       track.isPlaying = !track.isPlaying;
     });
   }
-}
-
-class AudioTrack {
-  late String assetPath;
-  late String title;
-  late Uint8List? audioBytes;
-  late int currentPos = 0;
-  late int maxDuration = 600;
-  late bool isPlaying = false;
-
-  AudioTrack({
-    required this.assetPath,
-    required this.title,
-  });
 }
