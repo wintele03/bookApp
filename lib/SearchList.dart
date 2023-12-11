@@ -29,8 +29,9 @@ class _SearchListState extends State<SearchList> {
           ),
           ),
         ),
-        body:
-        ListView.builder(
+        body: widget.search.isEmpty
+        ? const Center(child: Text("No results were returned"))
+        : ListView.builder(
 
             shrinkWrap: true,
             padding: EdgeInsets.all(8.0),
