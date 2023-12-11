@@ -86,6 +86,7 @@ class _MoreDetailsState extends State<MoreDetails> {
             Padding (
               padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
               child: Text (
+                  softWrap: true,
                   widget.moreDetails.description
               ),
             ),
