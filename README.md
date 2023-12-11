@@ -6,6 +6,8 @@ A new Flutter project.
 
 - Flutter API: https://api.flutter.dev/index.html
 - TeamW GitHub: https://github.umn.edu/winte877/teamW
+- Flutter Alarm Clock: https://pub.dev/packages/flutter_alarm_clock
+- Flutter Preferences: https://pub.dev/packages/shared_preferences
 
 ## Getting Started
 
@@ -15,8 +17,6 @@ A few resources to get you started if this is your first Flutter project:
 
 - [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
 - [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-- https://pub.dev/packages/flutter_alarm_clock
-- https://pub.dev/packages/shared_preferences
 
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
