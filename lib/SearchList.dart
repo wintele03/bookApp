@@ -1,7 +1,5 @@
 import 'dart:core';
-import 'package:bookapp/DisplayBook.dart';
 import 'package:bookapp/MoreDetails.dart';
-
 import 'Colors.dart';
 import 'package:flutter/material.dart';
 import 'homePage.dart';
