@@ -17,42 +17,42 @@ void main() {
   test("Test title search", () {
     compareList.clear();
 
-    compareList = s.searchByTitle(book1.title);
+    compareList = s.searchByTitle(book1.title, false);
     assert(compareList.contains(book1) && compareList.length == 2);
   });
 
   test("Test description search", () {
     compareList.clear();
 
-    compareList = s.searchByDescription(book1.description);
+    compareList = s.searchByDescription(book1.description, false);
     assert(compareList.contains(book1) && compareList.length == 2);
   });
 
   test("Test author search", () {
     compareList.clear();
 
-    compareList = s.searchByAuthor(book1.author);
+    compareList = s.searchByAuthor(book1.author, false);
     assert(compareList.contains(book1) && compareList.length == 2);
   });
 
   test("Test ISBN10 search", () {
     compareList.clear();
 
-    compareList = s.searchByISBN10(book1.ISBN10);
+    compareList = s.searchByISBN10(book1.ISBN10, false);
     assert(compareList.contains(book1) && compareList.length == 2);
   });
 
   test("Test ISBN13 search", () {
     compareList.clear();
 
-    compareList = s.searchByISBN13(book1.ISBN13);
+    compareList = s.searchByISBN13(book1.ISBN13, false);
     assert(compareList.contains(book1) && compareList.length == 2);
   });
 
   test("Test release search", () {
     compareList.clear();
 
-    compareList = s.searchByRelease(book1.release.toString());
+    compareList = s.searchByRelease(book1.release);
     assert(compareList.contains(book1) && compareList.length == 2);
   });
 
@@ -73,29 +73,29 @@ void main() {
   test("Test rating search", () {
     compareList.clear();
 
-    compareList = s.searchByRating(book1.rating);
+    compareList = s.searchByRating(0.5, 2);
     assert(compareList.contains(book1) && compareList.length == 2);
   });
 
   test("Test reviewCount search", () {
     compareList.clear();
 
-    compareList = s.searchByReviewCount(book1.reviewCount);
+    compareList = s.searchByReviewCount(6, 2);
     assert(compareList.contains(book1) && compareList.length == 2);
   });
 
   test("Test price search", () {
     compareList.clear();
 
-    compareList = s.searchByPrice(book1.price);
+    compareList = s.searchByPrice(210.0, 2);
     assert(compareList.contains(book1) && compareList.length == 2);
   });
 
   test("Test different edition", () {
     compareList.clear();
 
-    compareList = s.hasDifferentEdition(book1);
+    compareList = s.hasDifferentEdition(book1, true);
 
-    assert(compareList.contains(book1) && compareList.length == 2);
+    assert(compareList.contains(book1) && compareList.length == 1);
   });
 }

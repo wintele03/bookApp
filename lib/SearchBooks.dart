@@ -11,11 +11,13 @@ class SearchBooks {
     searchList = [listOfBooks[0]];
   }
 
-  List<Book> searchByTitle(String title) {
+  List<Book> searchByTitle(String title, bool isExact) {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.title.toLowerCase().contains(title.toLowerCase())) {
+      if(b.title.toLowerCase().contains(title.toLowerCase()) && !isExact) {
+        searchList.add(b);
+      } else if(b.title == title && isExact) {
         searchList.add(b);
       }
     }
@@ -23,11 +25,13 @@ class SearchBooks {
     return searchList;
   }
 
-  List<Book> searchByDescription(String description) {
+  List<Book> searchByDescription(String description, bool isExact) {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.description.toLowerCase().contains(description.toLowerCase())) {
+      if(b.description.toLowerCase().contains(description.toLowerCase()) && !isExact) {
+        searchList.add(b);
+      } else if(b.description == description && isExact) {
         searchList.add(b);
       }
     }
@@ -35,11 +39,13 @@ class SearchBooks {
     return searchList;
   }
 
-  List<Book> searchByAuthor(String author) {
+  List<Book> searchByAuthor(String author, bool isExact) {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.author.toLowerCase().contains(author.toLowerCase())) {
+      if(b.author.toLowerCase().contains(author.toLowerCase()) && !isExact) {
+        searchList.add(b);
+      } else if(b.author == author && isExact) {
         searchList.add(b);
       }
     }
@@ -47,11 +53,13 @@ class SearchBooks {
     return searchList;
   }
 
-  List<Book> searchByISBN10(int ISBN10) {
+  List<Book> searchByISBN10(int ISBN10, bool isExact) {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.ISBN10.toString().contains(ISBN10.toString())) {
+      if(b.ISBN10.toString().contains(ISBN10.toString()) && !isExact) {
+        searchList.add(b);
+      } else if(b.ISBN10 == ISBN10) {
         searchList.add(b);
       }
     }
@@ -59,11 +67,13 @@ class SearchBooks {
     return searchList;
   }
 
-  List<Book> searchByISBN13(String ISBN13) {
+  List<Book> searchByISBN13(String ISBN13, bool isExact) {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.ISBN13.toLowerCase().contains(ISBN13.toLowerCase())) {
+      if(b.ISBN13.toLowerCase().contains(ISBN13.toLowerCase()) && !isExact) {
+        searchList.add(b);
+      } else if(b.ISBN13 == ISBN13 && isExact) {
         searchList.add(b);
       }
     }
@@ -71,11 +81,11 @@ class SearchBooks {
     return searchList;
   }
 
-  List<Book> searchByRelease(String release) {
+  List<Book> searchByRelease(DateTime release) {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.release.toString().contains(release)) {
+      if(b.release == release) {
         searchList.add(b);
       }
     }
@@ -87,7 +97,7 @@ class SearchBooks {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.edition.toString().contains(edition.toString())) {
+      if(b.edition == edition) {
         searchList.add(b);
       }
     }
@@ -99,8 +109,6 @@ class SearchBooks {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-
-      //not XOR comparison
       if(b.bestSeller == bestSeller) {
         searchList.add(b);
       }
@@ -113,8 +121,6 @@ class SearchBooks {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-
-      //not XOR comparison
       if(b.topRated == topRated) {
         searchList.add(b);
       }
@@ -124,11 +130,21 @@ class SearchBooks {
     return searchList;
   }
 
-  List<Book> searchByRating(double rating) {
+  //isGreater has different results based on the number
+  /*
+   0: is equal
+   1: reviewCount entered is less than
+   2: reviewCount entered is greater than
+   */
+  List<Book> searchByRating(double rating, int isGreater) {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.rating.toString().contains(rating.toString())) {
+      if(isGreater == 0 && b.rating == rating) {
+        searchList.add(b);
+      } else if(isGreater == 1 && b.rating > rating) {
+        searchList.add(b);
+      } else if(isGreater == 2 && b.rating < rating) {
         searchList.add(b);
       }
     }
@@ -136,11 +152,21 @@ class SearchBooks {
     return searchList;
   }
 
-  List<Book> searchByReviewCount(int reviewCount) {
+  //isGreater has different results based on the number
+  /*
+   0: is equal
+   1: reviewCount entered is less than
+   2: reviewCount entered is greater than
+   */
+  List<Book> searchByReviewCount(int reviewCount, int isGreater) {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.reviewCount.toString().contains(reviewCount.toString())) {
+      if(isGreater == 0 && b.reviewCount == reviewCount) {
+        searchList.add(b);
+      } else if(isGreater == 1 && b.reviewCount > reviewCount) {
+        searchList.add(b);
+      } else if(isGreater == 2 && b.reviewCount < reviewCount) {
         searchList.add(b);
       }
     }
@@ -148,11 +174,21 @@ class SearchBooks {
     return searchList;
   }
 
-  List<Book> searchByPrice(double price) {
+  //isGreater has different results based on the number
+  /*
+   0: is equal
+   1: price entered is less than
+   2: price entered is greater than
+   */
+  List<Book> searchByPrice(double price, int isGreater) {
     searchList.clear();
 
     for(Book b in listOfBooks) {
-      if(b.price.toString().contains(price.toString())) {
+      if(isGreater == 0 && b.price == price) {
+        searchList.add(b);
+      } else if(isGreater == 1 && b.price > price) {
+        searchList.add(b);
+      } else if(isGreater == 2 && b.price < price) {
         searchList.add(b);
       }
     }
@@ -161,20 +197,7 @@ class SearchBooks {
   }
 
   //List will only contain the book itself if the book is the only edition
-  List<Book> hasDifferentEdition(Book book) {
-    List<Book> editionList = [book];
-
-    editionList += searchByTitle(book.title);
-    editionList += searchByAuthor(book.author);
-    searchList.clear();
-    searchList = [book];
-
-    for(int i = 0; i < editionList.length; i++) {
-      if(!searchList.contains(editionList[i])) {
-        searchList.add(editionList[i]);
-      }
-    }
-
-    return searchList;
+  List<Book> hasDifferentEdition(Book book, bool isExact) {
+    return searchByTitle(book.title, isExact);
   }
 }
