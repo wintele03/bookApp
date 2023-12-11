@@ -8,30 +8,31 @@ List<Book> Search(String title, String description, String author, String ISBN10
     String bestSeller, String topRated, int Sort, SearchBooks books) {
   List<Book> list = books.listOfBooks;
   if(title != ""){
-      list = and(list,books.searchByTitle(title));
+      list = and(list,books.searchByTitle(title, false));
     }
 
   if(description != ""){
-  list = and(list, books.searchByDescription(description));
+  list = and(list, books.searchByDescription(description, false));
   }
   if (author != ""){
     if(list.isNotEmpty){
-      list = and(list, books.searchByAuthor(author));
+      list = and(list, books.searchByAuthor(author, false));
     }
   }
   if (ISBN10 != ""){
     if(list.isNotEmpty){
-      list = and(list, books.searchByISBN10(int.parse(ISBN10)));
+      list = and(list, books.searchByISBN10(int.parse(ISBN10), false));
     }
   }
   if (ISBN13 != ""){
     if(list.isNotEmpty){
-      list = and(list, books.searchByISBN13(ISBN13));
+      list = and(list, books.searchByISBN13(ISBN13, false));
     }
   }
   if (release != ""){
     if(list.isNotEmpty){
-      list = and(list, books.searchByRelease(release));
+      //TODO: add as datetime
+      list = and(list, books.searchByRelease(release as DateTime));
     }
   }
   if (edition != ""){
