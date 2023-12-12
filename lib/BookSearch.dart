@@ -168,16 +168,16 @@ setSearch();
                               ),
                               onPressed: () async{
                                 switch (_selectedSearch) {
-                                  case 0: //'Title',
+                                  case 2: //'Title',
                                     search = books.searchByTitle(searchBar.text, false);
                                   //break;
-                                  case 1: //'Author',
+                                  case 3: //'Author',
                                   search = books.searchByAuthor(searchBar.text, false);
                                   //break;
-                                  case 2: //'ISBN-13',
+                                  case 0: //'ISBN-13',
                                   search = books.searchByISBN13(searchBar.text, false);
                                   //break;
-                                  case 3: //'ISBN-10',
+                                  case 1: //'ISBN-10',
                                     search = books.searchByISBN10(int.parse(searchBar.text), false);
                                     break;
                                 }

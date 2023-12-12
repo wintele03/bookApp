@@ -39,9 +39,8 @@ class _MoreDetailsState extends State<MoreDetails> {
               backgroundColor: appColors.Orange,
               centerTitle: true,
             ),
-      body: Center (
-        child: Column (
-          children: <Widget>[
+      body: ListView(
+        children: <Widget>[
             Container (
               margin: EdgeInsets.all(18),
               padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
@@ -129,7 +128,7 @@ class _MoreDetailsState extends State<MoreDetails> {
               ),),
             ),
             Container (
-              width: 350,
+              width: 250,
               height: 150,
               padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
               child: Text (
@@ -141,7 +140,10 @@ class _MoreDetailsState extends State<MoreDetails> {
                   ),),
             ),
 
-            ElevatedButton (
+    Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+    ElevatedButton(
               style: ElevatedButton.styleFrom(
                   backgroundColor: appColors.Lavender
               ),
@@ -155,7 +157,8 @@ class _MoreDetailsState extends State<MoreDetails> {
             )
           ],
         )
-        ),
+    ]
+      )
       );
 
   }

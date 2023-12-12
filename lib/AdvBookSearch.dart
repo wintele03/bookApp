@@ -391,7 +391,7 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                             ),
                             ),
                             Checkbox(
-                              checkColor: appColors.black,
+                              checkColor: appColors.Cream,
                               fillColor: MaterialStateProperty.resolveWith(getColor),
                               value: TRt,
                               onChanged: (bool? value) {
@@ -407,7 +407,7 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                             ),
                             ),
                             Checkbox(
-                              checkColor: appColors.black,
+                              checkColor: appColors.Cream,
                               fillColor: MaterialStateProperty.resolveWith(getColor),
                               value: TRf,
                               onChanged: (bool? value) {
