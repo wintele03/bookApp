@@ -22,7 +22,7 @@ class _SearchListState extends State<SearchList> {
   Widget build(BuildContext context){
 
     return Scaffold(
-        backgroundColor: appColors.darkCream,
+        backgroundColor: appColors.Lavender,
         appBar: AppBar(
           backgroundColor: appColors.Orange,
           title: Text('Search Results: ',style: TextStyle(
@@ -42,12 +42,12 @@ class _SearchListState extends State<SearchList> {
                       children: <Widget>[
                         ListTile(
 
-                          tileColor: appColors.Cream,
+                          tileColor: appColors.Orange,
                           title: Text(widget.search[index].title + " " + widget.search[index].edition.toString(), style: TextStyle(
-                              color: appColors.darkOrange
+                              color: appColors.black
                           ),),
                           subtitle: Text(widget.search[index].author.toString(), style: TextStyle(
-                              color: appColors.darkOrange
+                              color: appColors.black
                           ),
                           ),
                           onTap: (){

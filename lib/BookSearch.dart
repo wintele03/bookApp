@@ -62,7 +62,7 @@ setSearch();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: appColors.darkCream,
+        backgroundColor: appColors.black,
         appBar: AppBar(
           backgroundColor: appColors.Orange,
           title: Text('Basic Search: ', style: TextStyle(

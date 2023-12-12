@@ -16,9 +16,9 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: appColors.Cream,
+      backgroundColor: appColors.black,
       appBar: AppBar(
-        backgroundColor: appColors.Blue,
+        backgroundColor: appColors.Orange,
         title: const Text(
           'Information for new Alarm',
           style: TextStyle(color: appColors.Cream),
@@ -39,7 +39,7 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
                   width: 60,
                   decoration: BoxDecoration(
                     shape: BoxShape.rectangle,
-                    color: appColors.Blue,
+                    color: appColors.Lavender,
                     borderRadius: BorderRadius.circular(11),
                   ),
                   child: Center(
@@ -56,7 +56,7 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
                   width: 60,
                   decoration: BoxDecoration(
                     shape: BoxShape.rectangle,
-                    color: appColors.Blue,
+                    color: appColors.Lavender,
                     borderRadius: BorderRadius.circular(11),
                   ),
                   child: Center(
@@ -74,7 +74,7 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
               child: TextButton(
                 child: const Text(
                   'Make New Alarm',
-                  style: TextStyle(color: appColors.Blue),
+                  style: TextStyle(color: appColors.Orange),
                 ),
                 onPressed: () async {
                   int hour = int.parse(hourController.text);

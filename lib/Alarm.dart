@@ -15,9 +15,9 @@ class _AlarmApp extends State<AlarmApp> {
     const title = 'All Alarms';
 
     return Scaffold(
-      backgroundColor: appColors.Cream,
+      backgroundColor: appColors.black,
       appBar: AppBar(
-        backgroundColor: appColors.Blue,
+        backgroundColor: appColors.Orange,
         title: const Text(
           title,
           style: TextStyle(color: appColors.Cream),
@@ -29,7 +29,7 @@ class _AlarmApp extends State<AlarmApp> {
           children: <Widget>[
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: appColors.Blue,
+                backgroundColor: appColors.Lavender,
               ),
               child: Text('Display Your Alarms', style: TextStyle(color: appColors.Cream),),
               onPressed: () {
@@ -46,7 +46,7 @@ class _AlarmApp extends State<AlarmApp> {
       floatingActionButtonLocation:
       FloatingActionButtonLocation.centerFloat,
       floatingActionButton: FloatingActionButton(
-        backgroundColor: appColors.Blue,
+        backgroundColor: appColors.Lavender,
         onPressed: () {
           Navigator.of(context).push(MaterialPageRoute(
             builder: (BuildContext context) {

@@ -25,10 +25,10 @@ class _DisplayBooksState extends State<DisplayBooks> {
   @override
   Widget build(BuildContext context) {
     return Scaffold (
-      backgroundColor: appColors.darkCream,
+      backgroundColor: appColors.Orange,
       appBar: AppBar(
         title: Text('Book Details', style: TextStyle(color: appColors.Cream)),
-        backgroundColor: appColors.Orange,
+        backgroundColor: appColors.Lavender,
         centerTitle: true,
       ),
       body: ListView.builder(
@@ -37,7 +37,7 @@ class _DisplayBooksState extends State<DisplayBooks> {
         itemCount: DisplayBooks.length,
         itemBuilder: (BuildContext context, int i) {
           return Card (
-            color: appColors.Cream,
+            color: appColors.black,
             child: Column (
               children: <Widget>[
                 ListTile(

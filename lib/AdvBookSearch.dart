@@ -63,7 +63,7 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                   .bottom,
             ),
             // Provide a background color for the popup.
-            color: appColors.Cream,
+            color: appColors.black,
             // Use a SafeArea widget to avoid system overlaps.
             child: SafeArea(
               top: false,
@@ -86,7 +86,7 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
       return appColors.Lavender;
     }
     return Scaffold(
-        backgroundColor: appColors.darkCream,
+        backgroundColor: appColors.black,
         appBar: AppBar(
           backgroundColor: appColors.Orange,
           title: Text('Advanced Search: ', style: TextStyle(
@@ -118,6 +118,7 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                                 width: 60,
                                 child: Center(
                                   child:TextField(
+
                                     controller: title,
                                     keyboardType: TextInputType.name,
                                     cursorColor: appColors.Lavender,
@@ -377,7 +378,7 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                               ),
                               child: Text('Search',
                                 style: TextStyle(
-                                    color: appColors.Cream
+                                    color: appColors.black
                                 ),
                               ),
                               onPressed: () async{

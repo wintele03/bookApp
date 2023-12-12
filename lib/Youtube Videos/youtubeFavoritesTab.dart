@@ -18,7 +18,7 @@ class _YoutubeFavoritesTab extends State<YoutubeFavoritesTab> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: appColors.Cream,
+      backgroundColor: appColors.Orange,
       floatingActionButton: null,
       body: Builder(
           builder: (context) {
@@ -57,7 +57,7 @@ class _YoutubeFavoritesTab extends State<YoutubeFavoritesTab> {
                 favoritesVideos[index].title,
                 style: TextStyle(
                   fontSize: 16.0,
-                  color: appColors.deepBlue,
+                  color: appColors.black,
                 ),
               ),
             ),
@@ -72,7 +72,7 @@ class _YoutubeFavoritesTab extends State<YoutubeFavoritesTab> {
                   child: IconButton(
                     icon: Icon(
                       favoritesVideos[index].iconTrueOrFalse ? Icons.thumb_up_alt : Icons.thumb_up_alt_outlined,
-                      color: appColors.Red,
+                      color: appColors.black,
                       size: 20.0,
                     ),
                     onPressed: () {
