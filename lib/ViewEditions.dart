@@ -4,7 +4,6 @@ import 'Colors.dart';
 import 'package:flutter/material.dart';
 import 'homePage.dart';
 import 'Book.dart';
-import 'BookFactory.dart';
 
 class EditionsList extends StatefulWidget {
   List<Book> books;
@@ -23,7 +22,7 @@ class _EditionsListState extends State<EditionsList> {
         backgroundColor: appColors.darkCream,
         appBar: AppBar(
           backgroundColor: appColors.Orange,
-          title: Text('Search Results: ',
+          title: const Text('Search Results: ',
             style: TextStyle(
               color: appColors.Cream
             ),
