@@ -120,7 +120,7 @@ class _MoreDetailsState extends State<MoreDetails> {
               ),),
             ),
             Container (
-              width: 250,
+              width: 350,
               height: 150,
               padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
               child: Text (

@@ -19,7 +19,7 @@ class _DisplayAlarms extends State<DisplayAlarms> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: appColors.Lavender,
+      backgroundColor: appColors.black,
       appBar: AppBar(
         backgroundColor: appColors.Orange,
         title: Text(
@@ -36,10 +36,10 @@ class _DisplayAlarms extends State<DisplayAlarms> {
         itemBuilder: (BuildContext context, int index) {
           return Card(
             child: ListTile(
-              tileColor: appColors.black,
+              tileColor: getColor(index),
               title: Text(
                 alarms[index],
-                style: TextStyle(color: appColors.Orange),
+                style: TextStyle(color: appColors.black),
               ),
             ),
           );
@@ -55,5 +55,11 @@ class _DisplayAlarms extends State<DisplayAlarms> {
       alarms = fetchedAlarms;
       print("State updated. Alarms: $alarms");
     });
+  }
+  Color getColor(int i){
+    if(i%2 == 0){
+      return appColors.Lavender;
+    }
+    return appColors.Orange;
   }
 }
