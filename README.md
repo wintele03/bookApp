@@ -1,8 +1,36 @@
-# bookapp
+# Spooky Search
 
-A new Flutter project.
+A Halloween themed book search app!
+Built by Kaitlyn Donovan, Star Fredrickson, Lily Winter, Jared Mitchell, and Carter Engberg.
+- With aid from all references listed below!
 
-# References
+# Features
+
+- Book Search
+   - Ability to search books by Title, Author, and ISBN 10 or 13!
+
+- Advanced Search
+   - Ability to search by Title, Edition, Description, ISBNs, Release, Best Seller, and Top Rated!
+   - Sort selections by Price, Review Count, and Rating!
+
+- Book Details
+   - See all Details about the books by clicking on them!
+
+- Compare Editions (books with same title)
+   - In Book Details, you can click compare editions to view all editions of a textbook!
+   - Gives Edition Number, Title, Rating, and Price!
+
+- Videos
+   - Watch and favorite videos including Audiobooks, Comp Sci videos, and Textbook Reviews!
+
+- Study Music
+   - Listen to Music that can aid in studying! 3 Songs currently offered
+   - Relaxing Piano Music and Two Lofi Songs.
+
+- Alarms
+   - Set Alarms to pace your studying for maximum effectiveness.
+
+## References
 
 - Flutter API: https://api.flutter.dev/index.html
 - TeamW GitHub (Used for UI and a lot of logic): https://github.umn.edu/winte877/teamW
@@ -15,16 +43,3 @@ A new Flutter project.
 - Sound Page Logic:
   - Dr. Jomara Sandbulte: https://scse.d.umn.edu/faculty-staff/jomara-sandbulte
   - https://pub.dev/packages/audioplayers/example
-
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
