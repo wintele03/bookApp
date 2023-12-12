@@ -41,6 +41,15 @@ class _DisplayAlarms extends State<DisplayAlarms> {
                 alarms[index],
                 style: TextStyle(color: appColors.deepBlue),
               ),
+              trailing: IconButton(
+                icon:Icon(
+                  Icons.delete,
+                  color: appColors.deepBlue,
+                ),
+                onPressed: () {
+                  deleteAlarm(index);
+                }
+              ),
             ),
           );
         },
@@ -55,5 +64,10 @@ class _DisplayAlarms extends State<DisplayAlarms> {
       alarms = fetchedAlarms;
       print("State updated. Alarms: $alarms");
     });
+  }
+
+  Future<void> deleteAlarm(int index) async {
+    await AlarmLogic.deleteAlarm(index);
+    getAlarms();
   }
 }
