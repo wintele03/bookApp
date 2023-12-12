@@ -2,10 +2,10 @@ import 'dart:core';
 import 'package:bookapp/Colors.dart';
 import 'package:bookapp/SearchBooks.dart';
 import 'package:flutter/material.dart';
-import 'Book.dart';
-import 'BookFactory.dart';
-import 'ViewEditions.dart';
-import 'csvParser.dart';
+import 'package:bookapp/Book.dart';
+import 'package:bookapp/BookFactory.dart';
+import 'package:bookapp/ViewEditions.dart';
+import 'package:bookapp/csvParser.dart';
 
 class MoreDetails extends StatefulWidget {
   const MoreDetails(this.moreDetails);
