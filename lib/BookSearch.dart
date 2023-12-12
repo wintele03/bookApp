@@ -132,11 +132,19 @@ setSearch();
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
     Text(
-    'Search Value', style: TextStyle(
+    'Search Value:', style: TextStyle(
     color: appColors.Lavender
     ),
     ),
+    SizedBox(
+      width: 3,
+    ),
     Container(
+        decoration: BoxDecoration(
+          shape: BoxShape.rectangle,
+          color: appColors.Lavender,
+          borderRadius: BorderRadius.circular(11),
+        ),
     height: 40,
     width: 60,
     child: Center(

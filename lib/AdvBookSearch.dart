@@ -85,6 +85,17 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
       }
       return appColors.Lavender;
     }
+    Color getColor1(Set<MaterialState> states) {
+      const Set<MaterialState> interactiveStates = <MaterialState>{
+        MaterialState.pressed,
+        MaterialState.hovered,
+        MaterialState.focused,
+      };
+      if (states.any(interactiveStates.contains)) {
+        return appColors.Blue;
+      }
+      return appColors.Orange;
+    }
     return Scaffold(
         backgroundColor: appColors.black,
         appBar: AppBar(
@@ -114,6 +125,11 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                             ),
                             ),
                             Container(
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.rectangle,
+                                  color: appColors.Lavender,
+                                  borderRadius: BorderRadius.circular(11),
+                                ),
                                 height: 40,
                                 width: 60,
                                 child: Center(
@@ -130,6 +146,11 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                             ),
                             ),
                             Container(
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.rectangle,
+                                  color: appColors.Lavender,
+                                  borderRadius: BorderRadius.circular(11),
+                                ),
                                 height: 40,
                                 width: 60,
                                 child: Center(
@@ -147,10 +168,15 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                           children: [
                             Text(
                               'Author: ', style: TextStyle(
-                                color: appColors.Lavender
+                                color: appColors.Orange
                             ),
                             ),
                             Container(
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.rectangle,
+                                  color: appColors.Orange,
+                                  borderRadius: BorderRadius.circular(11),
+                                ),
                                 height: 40,
                                 width: 60,
                                 child: Center(
@@ -172,6 +198,11 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                             ),
                             ),
                             Container(
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.rectangle,
+                                  color: appColors.Lavender,
+                                  borderRadius: BorderRadius.circular(11),
+                                ),
                                 height: 40,
                                 width: 60,
                                 child: Center(
@@ -189,10 +220,15 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                           children: [
                             Text(
                               'ISBN: 13 ', style: TextStyle(
-                                color: appColors.Lavender
+                                color: appColors.Orange
                             ),
                             ),
                             Container(
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.rectangle,
+                                  color: appColors.Orange,
+                                  borderRadius: BorderRadius.circular(11),
+                                ),
                                 height: 40,
                                 width: 60,
                                 child: Center(
@@ -205,10 +241,15 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                             ),
                             Text(
                               '10 ', style: TextStyle(
-                                color: appColors.Lavender
+                                color: appColors.Orange
                             ),
                             ),
                             Container(
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.rectangle,
+                                  color: appColors.Orange,
+                                  borderRadius: BorderRadius.circular(11),
+                                ),
                                 height: 40,
                                 width: 60,
                                 child: Center(
@@ -230,6 +271,11 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                             ),
                             ),
                             Container(
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.rectangle,
+                                  color: appColors.Lavender,
+                                  borderRadius: BorderRadius.circular(11),
+                                ),
                                 height: 40,
                                 width: 60,
                                 child: Center(
@@ -247,7 +293,7 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                           children: [
                             Text(
                               'Sort By: ', style: TextStyle(
-                                color: appColors.Lavender
+                                color: appColors.Orange
                             ),
                             ),
                             CupertinoButton(
@@ -288,7 +334,7 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                                 sort[_selectedSort],
                                 style: const TextStyle(
                                     fontSize: 22.0,
-                                    color: appColors.Lavender
+                                    color: appColors.Orange
                                 ),
                               ),
                             ),
@@ -337,12 +383,12 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                           children: [
                             Text(
                               'Top Rated? Y', style: TextStyle(
-                                color: appColors.Lavender
+                                color: appColors.Orange
                             ),
                             ),
                             Checkbox(
-                              checkColor: appColors.Cream,
-                              fillColor: MaterialStateProperty.resolveWith(getColor),
+                              checkColor: appColors.black,
+                              fillColor: MaterialStateProperty.resolveWith(getColor1),
                               value: TRt,
                               onChanged: (bool? value) {
                                 setState(() {
@@ -353,12 +399,12 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                             ),
                             Text(
                               'N', style: TextStyle(
-                                color: appColors.Lavender
+                                color: appColors.Orange
                             ),
                             ),
                             Checkbox(
-                              checkColor: appColors.Cream,
-                              fillColor: MaterialStateProperty.resolveWith(getColor),
+                              checkColor: appColors.black,
+                              fillColor: MaterialStateProperty.resolveWith(getColor1),
                               value: TRf,
                               onChanged: (bool? value) {
                                 setState(() {

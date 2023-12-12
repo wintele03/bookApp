@@ -20,7 +20,7 @@ class _MoreDetailsState extends State<MoreDetails> {
   @override
   Widget build(BuildContext context) {
     return Scaffold (
-            backgroundColor:appColors.Cream,
+            backgroundColor:appColors.darkCream,
             appBar: AppBar (
               title:
               Text('More Details',
@@ -41,6 +41,7 @@ class _MoreDetailsState extends State<MoreDetails> {
                 Text ('Title: ' + widget.moreDetails.title,
               textAlign: TextAlign.center,
               style: TextStyle(
+                color: appColors.Lavender,
                 fontSize: 25,
                 fontWeight: FontWeight.bold,
 
@@ -54,6 +55,7 @@ class _MoreDetailsState extends State<MoreDetails> {
                 style: TextStyle(
                   fontSize: 25,
                   fontWeight: FontWeight.bold,
+                  color: appColors.Lavender
                       ),),
             ),
             Container (
@@ -63,15 +65,18 @@ class _MoreDetailsState extends State<MoreDetails> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                 fontSize: 22,
+                  color: appColors.Lavender
               ),),
             ),
             Container (
+
               padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
               child:
               Text ('ISBN13: ' + widget.moreDetails.ISBN13,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                 fontSize: 22,
+                  color: appColors.Lavender
               ),),
             ),
             Container (
@@ -81,6 +86,7 @@ class _MoreDetailsState extends State<MoreDetails> {
                 textAlign: TextAlign.center,
                   style: TextStyle(
                   fontSize: 22,
+                    color: appColors.Lavender
                   ),),
             ),
             Container (
@@ -90,6 +96,7 @@ class _MoreDetailsState extends State<MoreDetails> {
                 textAlign: TextAlign.center,
                   style: TextStyle(
                   fontSize: 22,
+                    color: appColors.Lavender
                 ),),
             ),
             Container (
@@ -99,6 +106,7 @@ class _MoreDetailsState extends State<MoreDetails> {
                 textAlign: TextAlign.center,
               style: TextStyle(
               fontSize: 22,
+                color: appColors.Lavender
               ),),
             ),
             Container (
@@ -108,6 +116,7 @@ class _MoreDetailsState extends State<MoreDetails> {
                 textAlign: TextAlign.center,
               style: TextStyle(
               fontSize: 22,
+              color: appColors.Lavender
               ),),
             ),
             Container (
@@ -119,6 +128,7 @@ class _MoreDetailsState extends State<MoreDetails> {
                   'Description: ' + widget.moreDetails.description.toString(),
                   style: TextStyle(
                   fontSize: 22,
+                    color: appColors.Lavender
                   ),),
             ),
           ],
