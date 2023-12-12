@@ -1,4 +1,4 @@
-class Book{
+class Book {
   String title;
   String description;
   String author;
@@ -12,6 +12,8 @@ class Book{
   int reviewCount;
   double price;
 
-  Book(this.title, this.description, this.author, this.ISBN10, this.ISBN13, this.release, this.edition,
-      this.bestSeller, this.topRated, this.rating, this.reviewCount, this.price);
+  Book(this.title, this.description, this.author, this.ISBN10, this.ISBN13,
+      this.release, this.edition,
+      this.bestSeller, this.topRated, this.rating, this.reviewCount,
+      this.price);
 }

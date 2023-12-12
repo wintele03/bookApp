@@ -36,8 +36,14 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.2
   csv: ^5.1.1
+
+  youtube_player_flutter: ^8.0.0
+
   shared_preferences: ^2.2.2
   flutter_alarm_clock: ^0.1.1
+
+  audioplayers: ^0.20.1
+
 
 dev_dependencies:
   flutter_test:
@@ -61,6 +67,8 @@ flutter:
   # the material Icons class.
   assets:
     - assets/Amazon Books Data.csv
+    - assets/Piano Audio.mp3
+
   uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:
