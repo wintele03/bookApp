@@ -2,6 +2,8 @@ import 'dart:core';
 import 'package:bookapp/Colors.dart';
 import 'package:flutter/material.dart';
 import 'Book.dart';
+import 'package:bookapp/ViewEditions.dart';
+import 'package:bookapp/SearchBooks.dart';
 import 'BookFactory.dart';
 import 'DisplayBooks.dart';
 import 'csvParser.dart';
@@ -17,8 +19,12 @@ class MoreDetails extends StatefulWidget {
 
 class _MoreDetailsState extends State<MoreDetails> {
 
-  int i = 0;
-  List<Book> Details = [];
+  late SearchBooks books;
+
+  @override
+  void initState() {
+    setSearch();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -90,11 +96,20 @@ class _MoreDetailsState extends State<MoreDetails> {
                   widget.moreDetails.description
               ),
             ),
+            ElevatedButton (
+                child: const Text("Compare Editions"),
+                onPressed: () {
+                  Navigator.of(context).push(MaterialPageRoute(
+                    builder: (BuildContext context) {
+                      return EditionsList(books.hasDifferentEdition(widget.moreDetails, true));
+                    }));
+                },
+              )
           ],
         )
         ),
       );
-          }
+}
 
     /*void getBooks() async {
     Details.clear();
@@ -113,6 +128,16 @@ String getTime (DateTime time) {
       + " / "
   + time.year.toString();
   return output;
+}
+
+  void setSearch() async{
+    books = SearchBooks(await getBooks());
+  }
+
+Future<List<Book>> getBooks() async {
+  List<Book> list = [];
+  list.addAll(BookFactory().makeBookList(await parseCSVData()));
+  return list;
 }
 
 }

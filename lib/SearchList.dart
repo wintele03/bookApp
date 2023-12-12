@@ -1,7 +1,5 @@
 import 'dart:core';
-import 'package:bookapp/DisplayBook.dart';
 import 'package:bookapp/MoreDetails.dart';
-
 import 'Colors.dart';
 import 'package:flutter/material.dart';
 import 'homePage.dart';
@@ -30,8 +28,9 @@ class _SearchListState extends State<SearchList> {
           ),
           ),
         ),
-        body:
-        ListView.builder(
+        body: widget.search.isEmpty
+        ? const Center(child: Text("No results were returned"))
+        : ListView.builder(
 
             shrinkWrap: true,
             padding: EdgeInsets.all(8.0),
