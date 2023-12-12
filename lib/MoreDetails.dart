@@ -2,11 +2,6 @@ import 'dart:core';
 import 'package:bookapp/Colors.dart';
 import 'package:flutter/material.dart';
 import 'Book.dart';
-import 'package:bookapp/ViewEditions.dart';
-import 'package:bookapp/SearchBooks.dart';
-import 'BookFactory.dart';
-import 'DisplayBooks.dart';
-import 'csvParser.dart';
 
 class MoreDetails extends StatefulWidget {
   const MoreDetails(this.moreDetails);
@@ -19,106 +14,118 @@ class MoreDetails extends StatefulWidget {
 
 class _MoreDetailsState extends State<MoreDetails> {
 
-  late SearchBooks books;
-
-  @override
-  void initState() {
-    setSearch();
-  }
+  int i = 0;
+  List<Book> Details = [];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold (
             backgroundColor:appColors.Cream,
             appBar: AppBar (
-              title: Text('Book Details', style: TextStyle(color: appColors.Cream)),
+              title:
+              Text('More Details',
+                style: TextStyle(color: appColors.Cream,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold
+                ),),
               backgroundColor: appColors.Orange,
               centerTitle: true,
             ),
       body: Center (
         child: Column (
           children: <Widget>[
-            Padding (
+            Container (
+              margin: EdgeInsets.all(18),
               padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-              child: Text (
-                widget.moreDetails.title,
+              child:
+                Text ('Title: ' + widget.moreDetails.title,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 25,
+                fontWeight: FontWeight.bold,
+
+              ),),
+              ),
+            Container (
+              padding: EdgeInsets.only(top: 1.0, bottom: 20.0),
+              child:
+              Text ('Author: ' + widget.moreDetails.author,
+                textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: appColors.Lavender
-                ),
-              ),
+                  fontSize: 25,
+                  fontWeight: FontWeight.bold,
+                      ),),
             ),
-            Padding (
+            Container (
+              padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
+              child:
+              Text ('Edition Number: ' + widget.moreDetails.edition.toString(),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                fontSize: 22,
+              ),),
+            ),
+            Container (
+              padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
+              child:
+              Text ('ISBN13: ' + widget.moreDetails.ISBN13,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                fontSize: 22,
+              ),),
+            ),
+            Container (
+              padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
+              child:
+              Text ('ISBN10: ' + widget.moreDetails.ISBN10.toString(),
+                textAlign: TextAlign.center,
+                  style: TextStyle(
+                  fontSize: 22,
+                  ),),
+            ),
+            Container (
+              padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
+              child:
+              Text ('Review Rating: ' + widget.moreDetails.rating.toString(),
+                textAlign: TextAlign.center,
+                  style: TextStyle(
+                  fontSize: 22,
+                ),),
+            ),
+            Container (
+              padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
+              child:
+              Text ('Release Date: ' + getTime(widget.moreDetails.release),
+                textAlign: TextAlign.center,
+              style: TextStyle(
+              fontSize: 22,
+              ),),
+            ),
+            Container (
+              padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
+              child:
+              Text ('Price: \$' + widget.moreDetails.price.toString(),
+                textAlign: TextAlign.center,
+              style: TextStyle(
+              fontSize: 22,
+              ),),
+            ),
+            Container (
+              width: 250,
+              height: 150,
               padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
               child: Text (
-                  widget.moreDetails.author
-              ),
+                textAlign: TextAlign.center,
+                  'Description: ' + widget.moreDetails.description.toString(),
+                  style: TextStyle(
+                  fontSize: 22,
+                  ),),
             ),
-            Padding (
-              padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-              child: Text (
-                  widget.moreDetails.edition.toString()
-              ),
-            ),
-            Padding (
-              padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-              child: Text (
-                  widget.moreDetails.ISBN13
-              ),
-            ),
-            Padding (
-              padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-              child: Text (
-                  widget.moreDetails.ISBN10.toString()
-              ),
-            ),
-            Padding (
-              padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-              child: Text (
-                  widget.moreDetails.rating.toString()
-              ),
-            ),
-            Padding (
-              padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-              child: Text (
-                  getTime(widget.moreDetails.release)
-              ),
-            ),
-            Padding (
-              padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-              child: Text (
-                  widget.moreDetails.price.toString()
-              ),
-            ),
-            Padding (
-              padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-              child: Text (
-                  softWrap: true,
-                  widget.moreDetails.description
-              ),
-            ),
-            ElevatedButton (
-                child: const Text("Compare Editions"),
-                onPressed: () {
-                  Navigator.of(context).push(MaterialPageRoute(
-                    builder: (BuildContext context) {
-                      return EditionsList(books.hasDifferentEdition(widget.moreDetails, true));
-                    }));
-                },
-              )
           ],
         )
         ),
       );
-}
-
-    /*void getBooks() async {
-    Details.clear();
-    Details.addAll( BookFactory().makeBookList(await parseCSVData()));
-
-    setState(() {
-
-    });
-    }*/
+          }
 
 String getTime (DateTime time) {
   String output = "";
@@ -128,16 +135,6 @@ String getTime (DateTime time) {
       + " / "
   + time.year.toString();
   return output;
-}
-
-  void setSearch() async{
-    books = SearchBooks(await getBooks());
-  }
-
-Future<List<Book>> getBooks() async {
-  List<Book> list = [];
-  list.addAll(BookFactory().makeBookList(await parseCSVData()));
-  return list;
 }
 
 }
