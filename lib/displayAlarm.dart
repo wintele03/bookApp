@@ -62,4 +62,9 @@ class _DisplayAlarms extends State<DisplayAlarms> {
     }
     return appColors.Orange;
   }
+
+  Future<void> deleteAlarm(int index) async {
+    await AlarmLogic.deleteAlarm(index);
+    getAlarms();
+  }
 }
