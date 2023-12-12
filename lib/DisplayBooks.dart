@@ -25,7 +25,7 @@ class _DisplayBooksState extends State<DisplayBooks> {
   @override
   Widget build(BuildContext context) {
     return Scaffold (
-      backgroundColor: appColors.Lavender,
+      backgroundColor: appColors.darkCream,
       appBar: AppBar(
         title: Text('Book Details', style: TextStyle(color: appColors.Cream)),
         backgroundColor: appColors.Orange,
@@ -48,7 +48,6 @@ class _DisplayBooksState extends State<DisplayBooks> {
                     color: appColors.Orange
                   ),),
                   ),
-                SizedBox (height: 15),
                 SizedBox (
                   width: 250,
                   height: 60,
@@ -70,6 +69,9 @@ class _DisplayBooksState extends State<DisplayBooks> {
                   },
                 ),
                 ),
+                SizedBox(
+                  height: 15,
+                )
               ],
             )
           );
