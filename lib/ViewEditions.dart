@@ -19,7 +19,7 @@ class _EditionsListState extends State<EditionsList> {
   Widget build(BuildContext context){
 
     return Scaffold(
-        backgroundColor: appColors.Lavender,
+        backgroundColor: appColors.black,
         appBar: AppBar(
           backgroundColor: appColors.Orange,
           title: const Text('Search Results: ',
@@ -38,25 +38,25 @@ class _EditionsListState extends State<EditionsList> {
                   child: Column(
                       children: <Widget>[
                         ListTile(
-                          tileColor: appColors.black,
+                          tileColor: getColor(index),
                           title: Text(widget.books[index].title + " ",
                             style: const TextStyle(
-                              color: appColors.Orange
+                              color: appColors.black
                             ),
                           ),
                           subtitle: Text("Rating: " + widget.books[index].rating.toString(),
                             style: const TextStyle(
-                              color: appColors.Orange
+                              color: appColors.black
                             ),
                           ),
                           leading: Text("# " + widget.books[index].edition.toString(),
                             style: const TextStyle(
-                              color: appColors.Orange
+                              color: appColors.black
                             )
                           ),
                           trailing: Text("\$ " + widget.books[index].price.toString(),
                               style: const TextStyle(
-                                  color: appColors.Orange
+                                  color: appColors.black
                               )
                           ),
                           onTap: (){
@@ -76,5 +76,11 @@ class _EditionsListState extends State<EditionsList> {
 
     );
 
+  }
+  Color getColor(int i){
+    if(i%2 == 0){
+      return appColors.Lavender;
+    }
+    return appColors.Orange;
   }
 }

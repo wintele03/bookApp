@@ -56,6 +56,7 @@ class _MoreDetailsState extends State<MoreDetails> {
               ),),
               ),
             Container (
+              margin: EdgeInsets.only(left: 18, right: 18),
               padding: EdgeInsets.only(top: 1.0, bottom: 20.0),
               child:
               Text ('Author: ' + widget.moreDetails.author,
@@ -141,6 +142,9 @@ class _MoreDetailsState extends State<MoreDetails> {
             ),
 
             ElevatedButton (
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: appColors.Lavender
+              ),
               child: const Text("Compare Editions"),
               onPressed: () {
                 Navigator.of(context).push(MaterialPageRoute(
