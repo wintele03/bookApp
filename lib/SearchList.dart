@@ -1,6 +1,5 @@
 import 'dart:core';
-import 'package:bookapp/DisplayBook.dart';
-
+import 'package:bookapp/MoreDetails.dart';
 import 'Colors.dart';
 import 'package:flutter/material.dart';
 import 'homePage.dart';
@@ -21,7 +20,7 @@ class _SearchListState extends State<SearchList> {
   Widget build(BuildContext context){
 
     return Scaffold(
-        backgroundColor: appColors.darkCream,
+        backgroundColor: appColors.black,
         appBar: AppBar(
           backgroundColor: appColors.Orange,
           title: Text('Search Results: ',style: TextStyle(
@@ -29,8 +28,9 @@ class _SearchListState extends State<SearchList> {
           ),
           ),
         ),
-        body:
-        ListView.builder(
+        body: widget.search.isEmpty
+        ? const Center(child: Text("No results were returned"))
+        : ListView.builder(
 
             shrinkWrap: true,
             padding: EdgeInsets.all(8.0),
@@ -41,19 +41,19 @@ class _SearchListState extends State<SearchList> {
                       children: <Widget>[
                         ListTile(
 
-                          tileColor: appColors.Cream,
-                          title: Text(widget.search[index].title + " " + widget.search[index].edition.toString(), style: TextStyle(
-                              color: appColors.darkOrange
+                          tileColor: getColor(index),
+                          title: Text(widget.search[index].title, style: TextStyle(
+                              color: appColors.black
                           ),),
                           subtitle: Text(widget.search[index].author.toString(), style: TextStyle(
-                              color: appColors.darkOrange
+                              color: appColors.black
                           ),
                           ),
                           onTap: (){
                             Navigator.of(context).push(
                                 MaterialPageRoute(
                                     builder: (BuildContext context) {
-                                      return DisplayBook(widget.search[index]);
+                                      return MoreDetails(widget.search[index]);
                                     }));
                           },
                         ),
@@ -65,5 +65,11 @@ class _SearchListState extends State<SearchList> {
 
     );
 
+  }
+  Color getColor(int i){
+    if(i%2 == 0){
+      return appColors.Lavender;
+    }
+    return appColors.Orange;
   }
 }

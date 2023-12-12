@@ -22,10 +22,11 @@ class _BookSearchState extends State<BookSearch> {
   double _kItemExtent = 32.0;
   late List<Book> search;
   List<String> Search = <String>[
-    'Title',
-    'Author',
     'ISBN-13',
     'ISBN-10',
+    'Title',
+    'Author',
+
   ];
   int _selectedSearch = 0;
 
@@ -132,11 +133,15 @@ setSearch();
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
     Text(
-    'Search Value', style: TextStyle(
+    'Search Value:', style: TextStyle(
     color: appColors.Lavender
     ),
     ),
+    SizedBox(
+      width: 3,
+    ),
     Container(
+
     height: 40,
     width: 60,
     child: Center(

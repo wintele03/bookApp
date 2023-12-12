@@ -63,7 +63,7 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                   .bottom,
             ),
             // Provide a background color for the popup.
-            color: appColors.Cream,
+            color: appColors.black,
             // Use a SafeArea widget to avoid system overlaps.
             child: SafeArea(
               top: false,
@@ -85,6 +85,17 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
       }
       return appColors.Lavender;
     }
+    Color getColor1(Set<MaterialState> states) {
+      const Set<MaterialState> interactiveStates = <MaterialState>{
+        MaterialState.pressed,
+        MaterialState.hovered,
+        MaterialState.focused,
+      };
+      if (states.any(interactiveStates.contains)) {
+        return appColors.Blue;
+      }
+      return appColors.Orange;
+    }
     return Scaffold(
         backgroundColor: appColors.darkCream,
         appBar: AppBar(
@@ -101,7 +112,11 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
-                          const Text('Search By: '),
+                          const Text('Search By: ',
+                          style: TextStyle(
+                            color: appColors.Lavender
+                          )
+                            ,),
 
                         ],
                       ),
@@ -114,10 +129,16 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                             ),
                             ),
                             Container(
+                            //     decoration: BoxDecoration(
+                            //   shape: BoxShape.rectangle,
+                            //   color: appColors.Lavender,
+                            //   borderRadius: BorderRadius.circular(11),
+                            // ),
                                 height: 40,
                                 width: 60,
                                 child: Center(
                                   child:TextField(
+
                                     controller: title,
                                     keyboardType: TextInputType.name,
                                     cursorColor: appColors.Lavender,
@@ -129,6 +150,11 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                             ),
                             ),
                             Container(
+                                // decoration: BoxDecoration(
+                                //   shape: BoxShape.rectangle,
+                                //   color: appColors.Lavender,
+                                //   borderRadius: BorderRadius.circular(11),
+                                // ),
                                 height: 40,
                                 width: 60,
                                 child: Center(
@@ -150,6 +176,11 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                             ),
                             ),
                             Container(
+                                // decoration: BoxDecoration(
+                                //   shape: BoxShape.rectangle,
+                                //   color: appColors.Orange,
+                                //   borderRadius: BorderRadius.circular(11),
+                                // ),
                                 height: 40,
                                 width: 60,
                                 child: Center(
@@ -171,6 +202,11 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                             ),
                             ),
                             Container(
+                                // decoration: BoxDecoration(
+                                //   shape: BoxShape.rectangle,
+                                //   color: appColors.Lavender,
+                                //   borderRadius: BorderRadius.circular(11),
+                                // ),
                                 height: 40,
                                 width: 60,
                                 child: Center(
@@ -192,6 +228,11 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                             ),
                             ),
                             Container(
+                                // decoration: BoxDecoration(
+                                //   shape: BoxShape.rectangle,
+                                //   color: appColors.Orange,
+                                //   borderRadius: BorderRadius.circular(11),
+                                // ),
                                 height: 40,
                                 width: 60,
                                 child: Center(
@@ -208,6 +249,11 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                             ),
                             ),
                             Container(
+                                // decoration: BoxDecoration(
+                                //   shape: BoxShape.rectangle,
+                                //   color: appColors.Orange,
+                                //   borderRadius: BorderRadius.circular(11),
+                                // ),
                                 height: 40,
                                 width: 60,
                                 child: Center(
@@ -229,6 +275,11 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                             ),
                             ),
                             Container(
+                                // decoration: BoxDecoration(
+                                //   shape: BoxShape.rectangle,
+                                //   color: appColors.Lavender,
+                                //   borderRadius: BorderRadius.circular(11),
+                                // ),
                                 height: 40,
                                 width: 60,
                                 child: Center(
@@ -340,7 +391,7 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                             ),
                             ),
                             Checkbox(
-                              checkColor: appColors.Cream,
+                              checkColor: appColors.black,
                               fillColor: MaterialStateProperty.resolveWith(getColor),
                               value: TRt,
                               onChanged: (bool? value) {
@@ -356,7 +407,7 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                             ),
                             ),
                             Checkbox(
-                              checkColor: appColors.Cream,
+                              checkColor: appColors.black,
                               fillColor: MaterialStateProperty.resolveWith(getColor),
                               value: TRf,
                               onChanged: (bool? value) {
@@ -377,7 +428,7 @@ class _AdvBookSearchState extends State<AdvBookSearch> {
                               ),
                               child: Text('Search',
                                 style: TextStyle(
-                                    color: appColors.Cream
+                                    color: appColors.black
                                 ),
                               ),
                               onPressed: () async{

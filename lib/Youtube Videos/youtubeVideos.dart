@@ -32,7 +32,7 @@ class _YoutubeVideos extends State<YoutubeVideos> with TickerProviderStateMixin 
           ),
           title: Text("Youtube Videos"),
           centerTitle: true,
-          backgroundColor: appColors.Lavender,
+          backgroundColor: appColors.Orange,
         ),
         body: DefaultTabController(
           length: 3,
@@ -43,7 +43,7 @@ class _YoutubeVideos extends State<YoutubeVideos> with TickerProviderStateMixin 
                   width: double.infinity,
                 ),
                 Scaffold(
-                    backgroundColor: appColors.darkCream,
+                    backgroundColor: appColors.Orange,
                     bottomNavigationBar: Padding(
                       padding: EdgeInsets.only(bottom: 15),
                       child: TabBar(
@@ -52,12 +52,12 @@ class _YoutubeVideos extends State<YoutubeVideos> with TickerProviderStateMixin 
                           Tab(icon: Icon(Icons.video_library),),
                           Tab(icon: Icon(Icons.thumb_up_alt),),
                         ],
-                        labelColor: appColors.Lavender,
+                        labelColor: appColors.black,
                         indicator: UnderlineTabIndicator(
-                          borderSide: BorderSide(color: appColors.Lavender, width: 4.0),
+                          borderSide: BorderSide(color: appColors.black, width: 4.0),
                           insets: EdgeInsets.only(bottom: 44),
                         ),
-                        unselectedLabelColor: Colors.grey,
+                        unselectedLabelColor: Colors.black54,
                       ),
                     ),
                     body: TabBarView(

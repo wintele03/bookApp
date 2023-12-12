@@ -6,8 +6,9 @@ class appColors {
   static const Color darkCream = Color.fromRGBO(240, 235, 210, .95);
   static const Color Red = Color.fromRGBO(245, 130, 130, 1);
   static const Color darkRed = Color.fromRGBO(235, 90, 90, .9);
-  static const Color Orange = Color.fromRGBO(255, 160, 120, 1);
-  static const Color darkOrange = Color.fromRGBO(225, 105, 80, .9);
+  static const Color lightOrange = Color.fromRGBO(240, 180, 110, 1);
+  static const Color Orange = Color.fromRGBO(235, 160, 90, 1);
+  static const Color darkOrange = Color.fromRGBO(235, 105, 85, .9);
   static const Color Yellow = Color.fromRGBO(250, 230, 90, 1);
   static const Color darkYellow = Color.fromRGBO(230, 210, 70, .9);
   static const Color Green = Color.fromRGBO(130, 245, 130,1);
@@ -18,8 +19,8 @@ class appColors {
   static const Color Blue = Color.fromRGBO(160, 180,255, 1);
   static const Color darkBlue = Color.fromRGBO(30, 100, 240, .9);
   static const Color Lavender = Color.fromRGBO(170, 120, 200, 1);
-  static const Color lightLavender = Color.fromRGBO(250, 185, 255, 1);
-
+  static const Color darkLavender = Color.fromRGBO(110, 65, 105, 1);
+  static const Color black = Color.fromRGBO(0, 0, 0, 1);
   static const Color darkMode = Color.fromRGBO(80, 80, 100, 1.0);
 
   static const Color errorRed = Color.fromRGBO(185, 30, 30, 1);

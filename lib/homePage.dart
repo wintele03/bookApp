@@ -22,9 +22,9 @@ class Home extends StatelessWidget {
         home: Builder(
             builder: (context) =>
                 Scaffold(
-                    backgroundColor: appColors.Cream,
+                    backgroundColor: appColors.black,
                     appBar: AppBar(
-                      backgroundColor: appColors.darkCream,
+                      backgroundColor: appColors.Orange,
                     ),
                     body: Center(
                         child: Column(
@@ -32,10 +32,11 @@ class Home extends StatelessWidget {
                               Padding(
                                 padding: EdgeInsets.only(
                                     top: 50.0, bottom: 30.0),
-                                child: Text("Book Search",
+                                child: Text("Spoookyyy Search",
                                   style: const TextStyle(
                                       fontWeight: FontWeight.bold,
-                                      color: appColors.darkBlue),
+                                      color: appColors.Lavender),
+                                  textAlign: TextAlign.center,
                                   textScaleFactor: 4,)
                                 ,),
                               SizedBox(
@@ -47,13 +48,13 @@ class Home extends StatelessWidget {
                                           borderRadius: BorderRadius.circular(
                                               25.0)
                                       ),
-                                      backgroundColor: appColors.Red
+                                      backgroundColor: appColors.Orange
                                   ),
                                   icon: Icon(Icons.search,
-                                      color: appColors.deepBlue),
+                                      color: appColors.black),
                                   label: Text('Book Search', style:
                                   TextStyle(
-                                      color: appColors.deepBlue
+                                      color: appColors.black
                                   ),
                                   ),
                                   onPressed: () {
@@ -75,13 +76,13 @@ class Home extends StatelessWidget {
                                           borderRadius: BorderRadius.circular(
                                               25.0)
                                       ),
-                                      backgroundColor: appColors.Red
+                                      backgroundColor: appColors.Lavender
                                   ),
                                   icon: Icon(Icons.video_library,
-                                      color: appColors.deepBlue),
+                                      color: appColors.black),
                                   label: Text('Videos', style:
                                   TextStyle(
-                                      color: appColors.deepBlue
+                                      color: appColors.black
                                   ),
                                   ),
                                   onPressed: () {
@@ -105,13 +106,13 @@ class Home extends StatelessWidget {
                                           borderRadius: BorderRadius.circular(
                                               25.0)
                                       ),
-                                      backgroundColor: appColors.Red
+                                      backgroundColor: appColors.Orange
                                   ),
                                   icon: Icon(Icons.settings,
-                                      color: appColors.deepBlue),
+                                      color: appColors.black),
                                   label: Text('Advanced Book Search', style:
                                   TextStyle(
-                                      color: appColors.deepBlue
+                                      color: appColors.black
                                   ),
                                   ),
                                   onPressed: () {
@@ -132,13 +133,13 @@ class Home extends StatelessWidget {
                                     shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(25.0)
                                     ),
-                                    backgroundColor: appColors.Blue,
+                                    backgroundColor: appColors.Lavender,
                                     padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                                   ),
-                                  icon: Icon(Icons.alarm, color: appColors.deepBlue),
+                                  icon: Icon(Icons.alarm, color: appColors.black),
                                   label: Text('Alarms', style:
                                   TextStyle(
-                                      color: appColors.deepBlue
+                                      color: appColors.black
                                   ),
                                   ),
                                   onPressed: () {
@@ -160,13 +161,13 @@ class Home extends StatelessWidget {
                                           borderRadius: BorderRadius.circular(
                                               25.0)
                                       ),
-                                      backgroundColor: appColors.Red
+                                      backgroundColor: appColors.Orange
                                   ),
-                                  icon: Icon(Icons.settings,
-                                      color: appColors.deepBlue),
-                                  label: Text('Advanced Book Search', style:
+                                  icon: Icon(Icons.audiotrack_rounded,
+                                      color: appColors.black),
+                                  label: Text('Study Music', style:
                                   TextStyle(
-                                      color: appColors.deepBlue
+                                      color: appColors.black
                                   ),
                                   ),
                                   onPressed: () {
@@ -187,13 +188,13 @@ class Home extends StatelessWidget {
                                     shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(25.0)
                                     ),
-                                    backgroundColor: appColors.Blue,
+                                    backgroundColor: appColors.Lavender,
                                     padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                                   ),
-                                  icon: Icon(Icons.assignment_add, color: appColors.deepBlue),
+                                  icon: Icon(Icons.assignment_add, color: appColors.black),
                                   label: Text('Book Details', style:
                                   TextStyle(
-                                      color: appColors.deepBlue
+                                      color: appColors.black
                                   ),
                                   ),
                                   onPressed: () {

@@ -19,9 +19,9 @@ class _DisplayAlarms extends State<DisplayAlarms> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: appColors.darkCream,
+      backgroundColor: appColors.black,
       appBar: AppBar(
-        backgroundColor: appColors.Blue,
+        backgroundColor: appColors.Orange,
         title: Text(
           'Available Alarms: ',
           style: TextStyle(color: appColors.Cream),
@@ -36,19 +36,10 @@ class _DisplayAlarms extends State<DisplayAlarms> {
         itemBuilder: (BuildContext context, int index) {
           return Card(
             child: ListTile(
-              tileColor: appColors.Cream,
+              tileColor: getColor(index),
               title: Text(
                 alarms[index],
-                style: TextStyle(color: appColors.deepBlue),
-              ),
-              trailing: IconButton(
-                icon:Icon(
-                  Icons.delete,
-                  color: appColors.deepBlue,
-                ),
-                onPressed: () {
-                  deleteAlarm(index);
-                }
+                style: TextStyle(color: appColors.black),
               ),
             ),
           );
@@ -64,6 +55,12 @@ class _DisplayAlarms extends State<DisplayAlarms> {
       alarms = fetchedAlarms;
       print("State updated. Alarms: $alarms");
     });
+  }
+  Color getColor(int i){
+    if(i%2 == 0){
+      return appColors.Lavender;
+    }
+    return appColors.Orange;
   }
 
   Future<void> deleteAlarm(int index) async {

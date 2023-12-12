@@ -50,7 +50,7 @@ void main(){
   });
 
   test("correct release Date, improper input", () {
-    expect(DateTime(0), newBook.release);
+    expect(DateTime(1), newBook.release);
   });
   test("correct edition, improper input", () {
     expect(1, newBook.edition);

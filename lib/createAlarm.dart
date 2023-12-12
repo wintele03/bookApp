@@ -16,9 +16,9 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: appColors.Cream,
+      backgroundColor: appColors.Lavender,
       appBar: AppBar(
-        backgroundColor: appColors.Blue,
+        backgroundColor: appColors.Orange,
         title: const Text(
           'Information for new Alarm',
           style: TextStyle(color: appColors.Cream),
@@ -39,14 +39,25 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
                   width: 60,
                   decoration: BoxDecoration(
                     shape: BoxShape.rectangle,
-                    color: appColors.Blue,
+                    color: appColors.black,
                     borderRadius: BorderRadius.circular(11),
                   ),
                   child: Center(
                     child: TextField(
+                      style: TextStyle(
+                        color: appColors.Orange
+                      ),
                       controller: hourController,
                       keyboardType: TextInputType.number,
                       textAlign: TextAlign.center,
+                      cursorColor: appColors.Orange,
+                      decoration: InputDecoration(
+                        focusedBorder: UnderlineInputBorder(
+                            borderSide: BorderSide(
+                                color: appColors.black
+                            )
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -56,14 +67,25 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
                   width: 60,
                   decoration: BoxDecoration(
                     shape: BoxShape.rectangle,
-                    color: appColors.Blue,
+                    color: appColors.black,
                     borderRadius: BorderRadius.circular(11),
                   ),
                   child: Center(
                     child: TextField(
+                      style: TextStyle(
+                        color: appColors.Orange
+                      ),
+                      cursorColor: appColors.Orange,
                       controller: minuteController,
                       keyboardType: TextInputType.number,
                       textAlign: TextAlign.center,
+                      decoration: InputDecoration(
+                        focusedBorder: UnderlineInputBorder(
+                            borderSide: BorderSide(
+                                color: appColors.black
+                            )
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -74,7 +96,7 @@ class _CreateNewAlarm extends State<CreateNewAlarm> {
               child: TextButton(
                 child: const Text(
                   'Make New Alarm',
-                  style: TextStyle(color: appColors.Blue),
+                  style: TextStyle(color: appColors.black),
                 ),
                 onPressed: () async {
                   int hour = int.parse(hourController.text);
