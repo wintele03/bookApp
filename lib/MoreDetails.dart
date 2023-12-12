@@ -101,7 +101,7 @@ class _MoreDetailsState extends State<MoreDetails> {
                 onPressed: () {
                   Navigator.of(context).push(MaterialPageRoute(
                     builder: (BuildContext context) {
-                      return EditionsList(books.hasDifferentEdition(widget.moreDetails, false));
+                      return EditionsList(books.hasDifferentEdition(widget.moreDetails, true));
                     }));
                 },
               )

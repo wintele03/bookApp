@@ -40,7 +40,7 @@ class _EditionsListState extends State<EditionsList> {
                       children: <Widget>[
                         ListTile(
                           tileColor: appColors.Cream,
-                          title: Text(widget.books[index].title + " " + widget.books[index].price.toString(),
+                          title: Text(widget.books[index].title + " ",
                             style: const TextStyle(
                               color: appColors.darkOrange
                             ),
@@ -55,7 +55,7 @@ class _EditionsListState extends State<EditionsList> {
                               color: appColors.Orange
                             )
                           ),
-                          trailing: Text("# " + widget.books[index].price.toString(),
+                          trailing: Text("\$ " + widget.books[index].price.toString(),
                               style: const TextStyle(
                                   color: appColors.Orange
                               )
