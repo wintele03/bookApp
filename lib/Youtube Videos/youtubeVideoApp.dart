@@ -86,7 +86,7 @@ class _YoutubeVideoApp extends State<YoutubeVideoApp> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: appColors.Orange,
+      backgroundColor: appColors.Lavender,
       floatingActionButton: null,
       body: Builder(
           builder: (context) =>

@@ -18,7 +18,7 @@ class _YoutubeFavoritesTab extends State<YoutubeFavoritesTab> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: appColors.Orange,
+      backgroundColor: appColors.Lavender,
       floatingActionButton: null,
       body: Builder(
           builder: (context) {

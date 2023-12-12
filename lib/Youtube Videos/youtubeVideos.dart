@@ -32,7 +32,7 @@ class _YoutubeVideos extends State<YoutubeVideos> with TickerProviderStateMixin 
           ),
           title: Text("Youtube Videos"),
           centerTitle: true,
-          backgroundColor: appColors.Lavender,
+          backgroundColor: appColors.Orange,
         ),
         body: DefaultTabController(
           length: 3,
@@ -43,7 +43,7 @@ class _YoutubeVideos extends State<YoutubeVideos> with TickerProviderStateMixin 
                   width: double.infinity,
                 ),
                 Scaffold(
-                    backgroundColor: appColors.Lavender,
+                    backgroundColor: appColors.Orange,
                     bottomNavigationBar: Padding(
                       padding: EdgeInsets.only(bottom: 15),
                       child: TabBar(
