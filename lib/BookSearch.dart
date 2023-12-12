@@ -22,10 +22,11 @@ class _BookSearchState extends State<BookSearch> {
   double _kItemExtent = 32.0;
   late List<Book> search;
   List<String> Search = <String>[
-    'Title',
-    'Author',
     'ISBN-13',
     'ISBN-10',
+    'Title',
+    'Author',
+
   ];
   int _selectedSearch = 0;
 
@@ -62,7 +63,7 @@ setSearch();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: appColors.black,
+        backgroundColor: appColors.darkCream,
         appBar: AppBar(
           backgroundColor: appColors.Orange,
           title: Text('Basic Search: ', style: TextStyle(
@@ -140,11 +141,7 @@ setSearch();
       width: 3,
     ),
     Container(
-        decoration: BoxDecoration(
-          shape: BoxShape.rectangle,
-          color: appColors.Lavender,
-          borderRadius: BorderRadius.circular(11),
-        ),
+
     height: 40,
     width: 60,
     child: Center(

@@ -32,10 +32,11 @@ class Home extends StatelessWidget {
                               Padding(
                                 padding: EdgeInsets.only(
                                     top: 50.0, bottom: 30.0),
-                                child: Text("Book Search",
+                                child: Text("Spoookyyy Search",
                                   style: const TextStyle(
                                       fontWeight: FontWeight.bold,
                                       color: appColors.Lavender),
+                                  textAlign: TextAlign.center,
                                   textScaleFactor: 4,)
                                 ,),
                               SizedBox(
