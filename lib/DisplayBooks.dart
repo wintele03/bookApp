@@ -25,10 +25,10 @@ class _DisplayBooksState extends State<DisplayBooks> {
   @override
   Widget build(BuildContext context) {
     return Scaffold (
-      backgroundColor: appColors.Orange,
+      backgroundColor: appColors.Lavender,
       appBar: AppBar(
         title: Text('Book Details', style: TextStyle(color: appColors.Cream)),
-        backgroundColor: appColors.Lavender,
+        backgroundColor: appColors.Orange,
         centerTitle: true,
       ),
       body: ListView.builder(
@@ -42,10 +42,10 @@ class _DisplayBooksState extends State<DisplayBooks> {
               children: <Widget>[
                 ListTile(
                   title: Text(DisplayBooks[i].title, style:TextStyle (
-                    color: appColors.Lavender
+                    color: appColors.Orange
                   ),),
                   subtitle: Text(DisplayBooks[i].author, style: TextStyle (
-                    color: appColors.Lavender
+                    color: appColors.Orange
                   ),),
                   ),
                 SizedBox (height: 15),
@@ -57,11 +57,11 @@ class _DisplayBooksState extends State<DisplayBooks> {
                     shape: RoundedRectangleBorder (
                       borderRadius: BorderRadius.circular(25.0)
                     ),
-                    backgroundColor: appColors.Lavender,
+                    backgroundColor: appColors.Orange,
                     padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                   ),
                   child: Text('More Details', style: TextStyle(
-                    color: appColors.Cream,
+                    color: appColors.black,
                   ),),
                   onPressed: () {
                     Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {

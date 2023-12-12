@@ -36,10 +36,10 @@ class _DisplayAlarms extends State<DisplayAlarms> {
         itemBuilder: (BuildContext context, int index) {
           return Card(
             child: ListTile(
-              tileColor: appColors.Orange,
+              tileColor: appColors.black,
               title: Text(
                 alarms[index],
-                style: TextStyle(color: appColors.black),
+                style: TextStyle(color: appColors.Orange),
               ),
             ),
           );
