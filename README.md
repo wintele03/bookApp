@@ -1,4 +1,4 @@
-# Spooky Search
+# Spooky Search `rgb(243, 133, 0)`
 
 A Halloween themed book search app!
 Built by Kaitlyn Donovan, Star Fredrickson, Lily Winter, Jared Mitchell, and Carter Engberg.
