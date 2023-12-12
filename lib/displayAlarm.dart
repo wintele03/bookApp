@@ -41,6 +41,15 @@ class _DisplayAlarms extends State<DisplayAlarms> {
                 alarms[index],
                 style: TextStyle(color: appColors.black),
               ),
+              trailing: IconButton(
+                icon: Icon(
+                  Icons.delete,
+                  color: appColors.black,
+                ),
+                onPressed: () {
+                  deleteAlarm(index);
+                }
+              ),
             ),
           );
         },
