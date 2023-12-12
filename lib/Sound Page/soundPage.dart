@@ -1,3 +1,4 @@
+import 'package:bookapp/Colors.dart';
 import 'package:bookapp/Sound%20Page/audioTrack.dart';
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -53,7 +54,9 @@ class _SoundPage extends State<SoundPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: appColors.Lavender,
       appBar: AppBar(
+        backgroundColor: appColors.Orange,
         title: Text("Study Music"),
       ),
       body: Center(

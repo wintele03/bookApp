@@ -20,7 +20,7 @@ class _EditionsListState extends State<EditionsList> {
   Widget build(BuildContext context){
 
     return Scaffold(
-        backgroundColor: appColors.darkCream,
+        backgroundColor: appColors.Lavender,
         appBar: AppBar(
           backgroundColor: appColors.Orange,
           title: Text('Search Results: ',
@@ -39,15 +39,15 @@ class _EditionsListState extends State<EditionsList> {
                   child: Column(
                       children: <Widget>[
                         ListTile(
-                          tileColor: appColors.Cream,
+                          tileColor: appColors.black,
                           title: Text(widget.books[index].title + " ",
                             style: const TextStyle(
-                              color: appColors.darkOrange
+                              color: appColors.Orange
                             ),
                           ),
                           subtitle: Text("Rating: " + widget.books[index].rating.toString(),
                             style: const TextStyle(
-                              color: appColors.darkOrange
+                              color: appColors.Orange
                             ),
                           ),
                           leading: Text("# " + widget.books[index].edition.toString(),

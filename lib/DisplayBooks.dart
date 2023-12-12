@@ -24,7 +24,7 @@ class _DisplayBooksState extends State<DisplayBooks> {
   @override
   Widget build(BuildContext context) {
     return Scaffold (
-      backgroundColor: appColors.darkCream,
+      backgroundColor: appColors.black,
       appBar: AppBar(
         title:
         Text('Inventory',
@@ -41,25 +41,25 @@ class _DisplayBooksState extends State<DisplayBooks> {
         itemCount: DisplayBooks.length,
         itemBuilder: (BuildContext context, int i) {
           return Card (
-            color: appColors.Cream,
+
+            color: getColor(i),
             child: Column (
               children: <Widget>[
                 ListTile(
                   title: Text(DisplayBooks[i].title,
                     textAlign: TextAlign.center,
                     style:TextStyle (
-                    color: appColors.Lavender,
+                    color: appColors.black,
                     fontSize: 19,
                     fontWeight: FontWeight.bold,
                   ),),
                   subtitle: Text(DisplayBooks[i].author,
                     textAlign: TextAlign.center,
                     style: TextStyle (
-                    color: appColors.Lavender,
+                    color: appColors.black,
                     fontSize: 18
                   ),),
                   ),
-                SizedBox (height: 20),
                 SizedBox (
                   width: 125,
                   height: 50,
@@ -68,11 +68,11 @@ class _DisplayBooksState extends State<DisplayBooks> {
                     shape: RoundedRectangleBorder (
                       borderRadius: BorderRadius.circular(20.0),
                     ),
-                    backgroundColor: appColors.Lavender,
+                    backgroundColor: appColors.black,
                     padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                   ),
                   child: Text('More Details', style: TextStyle(
-                    color: appColors.Cream,
+                    color: appColors.Orange,
                     fontSize: 15,
                   ),),
                   onPressed: () {
@@ -82,6 +82,9 @@ class _DisplayBooksState extends State<DisplayBooks> {
                   },
                 ),
                 ),
+                SizedBox(
+                  height: 15,
+                )
               ],
             )
           );
@@ -89,7 +92,12 @@ class _DisplayBooksState extends State<DisplayBooks> {
       )
     );
   }
-
+Color getColor(int i){
+    if(i%2 == 0){
+      return appColors.Lavender;
+    }
+    return appColors.Orange;
+}
 void getBooks() async {
     DisplayBooks.clear();
     DisplayBooks.addAll(BookFactory().makeBookList(await parseCSVData()));

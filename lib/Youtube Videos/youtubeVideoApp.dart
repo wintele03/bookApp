@@ -86,7 +86,7 @@ class _YoutubeVideoApp extends State<YoutubeVideoApp> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: appColors.Cream,
+      backgroundColor: appColors.Lavender,
       floatingActionButton: null,
       body: Builder(
           builder: (context) =>
@@ -124,7 +124,7 @@ class _YoutubeVideoApp extends State<YoutubeVideoApp> {
                 allVideos[index].title,
                 style: TextStyle(
                   fontSize: 16.0,
-                  color: appColors.deepBlue,
+                  color: appColors.black,
                 ),
               ),
             ),
@@ -139,7 +139,7 @@ class _YoutubeVideoApp extends State<YoutubeVideoApp> {
                   child: IconButton(
                     icon: Icon(
                       allVideos[index].iconTrueOrFalse ? Icons.thumb_up_alt : Icons.thumb_up_alt_outlined,
-                      color: Colors.red,
+                      color: appColors.black,
                       size: 20.0,
                     ),
                     onPressed: () {
