@@ -2,7 +2,7 @@
 
 A new Flutter project.
 
-# Sources
+# References
 
 - Flutter API: https://api.flutter.dev/index.html
 - TeamW GitHub: https://github.umn.edu/winte877/teamW

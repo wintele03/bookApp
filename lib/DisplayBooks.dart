@@ -4,7 +4,6 @@ import 'package:bookapp/MoreDetails.dart';
 import 'package:flutter/material.dart';
 import 'Book.dart';
 import 'BookFactory.dart';
-import 'BookSearch.dart';
 import 'csvParser.dart';
 
 class DisplayBooks extends StatefulWidget {
@@ -27,7 +26,12 @@ class _DisplayBooksState extends State<DisplayBooks> {
     return Scaffold (
       backgroundColor: appColors.darkCream,
       appBar: AppBar(
-        title: Text('Book Details', style: TextStyle(color: appColors.Cream)),
+        title:
+        Text('Inventory',
+          style: TextStyle(color: appColors.Cream,
+        fontSize: 24,
+        fontWeight: FontWeight.bold
+        ),),
         backgroundColor: appColors.Orange,
         centerTitle: true,
       ),
@@ -37,30 +41,38 @@ class _DisplayBooksState extends State<DisplayBooks> {
         itemCount: DisplayBooks.length,
         itemBuilder: (BuildContext context, int i) {
           return Card (
-            color: appColors.black,
+            color: appColors.Cream,
             child: Column (
               children: <Widget>[
                 ListTile(
-                  title: Text(DisplayBooks[i].title, style:TextStyle (
-                    color: appColors.Orange
+                  title: Text(DisplayBooks[i].title,
+                    textAlign: TextAlign.center,
+                    style:TextStyle (
+                    color: appColors.Lavender,
+                    fontSize: 19,
+                    fontWeight: FontWeight.bold,
                   ),),
-                  subtitle: Text(DisplayBooks[i].author, style: TextStyle (
-                    color: appColors.Orange
+                  subtitle: Text(DisplayBooks[i].author,
+                    textAlign: TextAlign.center,
+                    style: TextStyle (
+                    color: appColors.Lavender,
+                    fontSize: 18
                   ),),
                   ),
                 SizedBox (
-                  width: 250,
-                  height: 60,
+                  width: 125,
+                  height: 50,
                   child: ElevatedButton (
                     style: ElevatedButton.styleFrom (
                     shape: RoundedRectangleBorder (
-                      borderRadius: BorderRadius.circular(25.0)
+                      borderRadius: BorderRadius.circular(20.0),
                     ),
                     backgroundColor: appColors.Orange,
                     padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                   ),
                   child: Text('More Details', style: TextStyle(
-                    color: appColors.black,
+                    color: appColors.Cream,
+                    fontSize: 15,
                   ),),
                   onPressed: () {
                     Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
